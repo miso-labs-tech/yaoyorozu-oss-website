@@ -4,7 +4,6 @@ import config from "../../site.config.json";
 import Icon from "../components/Icon.astro";
 import PlatformButtons from "../components/PlatformButtons.astro";
 import { loadEpisodes, loadShow } from "../lib/data.ts";
-import { formatRichText } from "../lib/format.ts";
 
 interface Props {
   title?: string;
@@ -13,7 +12,7 @@ interface Props {
   ogType?: "website" | "article";
   /** <script type="application/ld+json"> に入れる構造化データ */
   jsonLd?: Record<string, unknown>;
-  /** トップページでは番組名を h1 にする。各回のページではエピソード名が h1 */
+  /** トップページでは大きなヘッダーを出し、番組名を h1 にする。それ以外のページは細いヘッダー */
   heroIsH1?: boolean;
 }
 
@@ -28,7 +27,6 @@ const {
   jsonLd,
   heroIsH1 = false,
 } = Astro.props;
-const HeroTitle = heroIsH1 ? "h1" : "p";
 // build.format: "file" のため pathname は "/episode/{guid}.html" や "/index.html" になる。配信時の URL に合わせる
 const pagePath = Astro.url.pathname.replace(/(\/index)?\.html$/, "") || "/";
 const canonical = new URL(pagePath, site.url).toString();
@@ -63,72 +61,85 @@ const fontsHref =
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class="min-h-screen">
-    <header class="relative overflow-hidden">
-      <div class="dot-grid absolute inset-0 opacity-40"></div>
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-accent/[0.04] blur-[120px]"></div>
-      <div class="relative max-w-4xl mx-auto px-5 pt-16 pb-12 sm:pt-24 sm:pb-16">
-        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-8 sm:gap-10">
-          <div class="flex-shrink-0 fade-in">
-            <a href="/">
-              <img
-                src={show.imageUrl}
-                alt={show.title}
-                width="200"
-                height="200"
-                class="hero-artwork w-40 h-40 sm:w-48 sm:h-48 rounded-2xl object-cover"
-              />
-            </a>
-          </div>
-          <div class="flex flex-col items-center sm:items-start text-center sm:text-left gap-4 fade-in-up" style="animation-delay: 0.15s">
-            <div>
-              <p class="font-mono text-xs text-accent tracking-widest uppercase mb-2">{site.tagline}</p>
-              <HeroTitle class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
-                <a href="/" class="hover:opacity-80 transition-opacity">{site.name}</a>
-              </HeroTitle>
-            </div>
-            <div class="rich-text text-text-secondary text-sm sm:text-base leading-relaxed max-w-lg" set:html={formatRichText(show.description)} />
-            <p class="text-text-tertiary text-xs font-mono">by {show.author} · {episodeCount} episodes</p>
-            <div class="flex flex-wrap justify-center sm:justify-start gap-3 pt-2">
-              <PlatformButtons />
-              {platforms.rss.enabled && (
-                <a
-                  href={platforms.rss.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="platform-btn platform-btn-rss"
-                  data-rss-copy
-                  aria-label={platforms.rss.label}
-                  title={platforms.rss.url}
-                >
-                  <Icon name="rss" />
-                  <span class="platform-btn-label">{platforms.rss.label}</span>
-                </a>
-              )}
-              {letter.enabled && (
-                <a href={letter.url} target="_blank" rel="noopener noreferrer" class="platform-btn platform-btn-letter" aria-label={letter.label}>
-                  <Icon name="mail" />
-                  <span>{letter.label}</span>
-                </a>
-              )}
-            </div>
-            <div class="flex justify-center sm:justify-start gap-3">
-              {social.map((s) => (
-                <a
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-border-subtle text-text-secondary hover:text-text-primary hover:border-border-accent transition-colors"
-                  aria-label={s.label}
-                >
-                  <Icon name={s.icon as "x"} class="w-4 h-4" />
-                </a>
-              ))}
+    {heroIsH1 ? (
+      <header class="relative overflow-hidden">
+        <div class="dot-grid absolute inset-0 opacity-40"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-accent/[0.04] blur-[120px]"></div>
+        <div class="relative max-w-4xl mx-auto px-5 pt-14 pb-12 sm:pt-20 sm:pb-14">
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-8 sm:gap-10">
+            <img
+              src={show.imageUrl}
+              alt={show.title}
+              width="200"
+              height="200"
+              class="hero-artwork flex-shrink-0 w-40 h-40 sm:w-48 sm:h-48 rounded-2xl object-cover fade-in"
+            />
+            <div class="flex flex-col items-center sm:items-start text-center sm:text-left gap-4 fade-in-up" style="animation-delay: 0.15s">
+              <div class="flex flex-col gap-2">
+                <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">{site.name}</h1>
+                <p class="text-text-tertiary text-xs font-mono">{show.author} · 全{episodeCount}回</p>
+              </div>
+              <p class="text-text-secondary text-sm sm:text-base leading-relaxed max-w-xl">{site.description}</p>
+              <div class="flex flex-wrap justify-center sm:justify-start items-center gap-2.5 pt-1">
+                <PlatformButtons />
+                {platforms.rss.enabled && (
+                  <a
+                    href={platforms.rss.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="platform-btn platform-btn-rss"
+                    data-rss-copy
+                    aria-label={`${platforms.rss.label}（URL をコピー）`}
+                    title={platforms.rss.url}
+                  >
+                    <Icon name="rss" />
+                    <span class="platform-btn-label">{platforms.rss.label}</span>
+                  </a>
+                )}
+                {letter.enabled && (
+                  <a href={letter.url} target="_blank" rel="noopener noreferrer" class="platform-btn platform-btn-letter">
+                    <Icon name="mail" />
+                    <span>{letter.label}</span>
+                  </a>
+                )}
+                {social.map((s) => (
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label={s.label} title={s.label}>
+                    <Icon name={s.icon as "x"} class="w-4 h-4" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div class="glow-line"></div>
-    </header>
+        <div class="glow-line"></div>
+      </header>
+    ) : (
+      <header class="border-b border-border-subtle bg-surface/80 backdrop-blur">
+        <div class="max-w-4xl mx-auto px-5 h-14 flex items-center justify-between gap-4">
+          <a href="/" class="flex items-center gap-2.5 min-w-0 hover:opacity-80 transition-opacity">
+            <img src={show.imageUrl} alt="" width="32" height="32" class="w-8 h-8 rounded-md object-cover flex-shrink-0" />
+            <span class="font-display font-bold text-text-primary truncate">{site.name}</span>
+          </a>
+          <nav class="flex items-center gap-1.5 flex-shrink-0" aria-label="番組を聴く・フォローする">
+            {platforms.apple.enabled && (
+              <a href={platforms.apple.url} target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label={platforms.apple.label} title={platforms.apple.label}><Icon name="apple" class="w-4 h-4" /></a>
+            )}
+            {platforms.spotify.enabled && (
+              <a href={platforms.spotify.url} target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label={platforms.spotify.label} title={platforms.spotify.label}><Icon name="spotify" class="w-4 h-4" /></a>
+            )}
+            {platforms.rss.enabled && (
+              <a href={platforms.rss.url} target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label={platforms.rss.label} title={platforms.rss.url}><Icon name="rss" class="w-4 h-4" /></a>
+            )}
+            {social.map((s) => (
+              <a href={s.url} target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label={s.label} title={s.label}><Icon name={s.icon as "x"} class="w-4 h-4" /></a>
+            ))}
+            {letter.enabled && (
+              <a href={letter.url} target="_blank" rel="noopener noreferrer" class="icon-btn icon-btn-accent" aria-label={letter.label} title={letter.label}><Icon name="mail" class="w-4 h-4" /></a>
+            )}
+          </nav>
+        </div>
+      </header>
+    )}
 
     <main class="max-w-4xl mx-auto px-5 py-12 sm:py-16">
       <slot />
