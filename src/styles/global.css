@@ -61,6 +61,21 @@
       0 0 0 1px rgba(var(--accent-rgb), 0.18);
   }
 
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  /* 文字起こしのような長い枠は、ホバーで浮かせない */
+  .episode-card-static:hover {
+    transform: none;
+    border-color: var(--color-border-subtle);
+    box-shadow: none;
+  }
+
   .platform-btn {
     display: inline-flex;
     align-items: center;
@@ -125,12 +140,13 @@
       0 20px 48px rgba(var(--text-primary-rgb), 0.12);
   }
 
+  /* backwards: 終わった後に transform を残さない（残すと中の position: fixed が画面基準でなくなる） */
   .fade-in {
-    animation: fadeIn 0.6s ease-out both;
+    animation: fadeIn 0.6s ease-out backwards;
   }
 
   .fade-in-up {
-    animation: fadeInUp 0.6s ease-out both;
+    animation: fadeInUp 0.6s ease-out backwards;
   }
 
   .rich-text > :first-child {

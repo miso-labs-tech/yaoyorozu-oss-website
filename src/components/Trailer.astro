@@ -1,0 +1,39 @@
+---
+/** YouTube の予告編。押すまで YouTube を読み込まない（サムネイルだけ表示する） */
+interface Props {
+  youtubeId: string;
+  title: string;
+}
+const { youtubeId, title } = Astro.props;
+---
+<div class="trailer w-full sm:max-w-sm">
+  <button
+    type="button"
+    class="trailer-facade group relative block w-full aspect-video overflow-hidden rounded-lg bg-black"
+    data-youtube-id={youtubeId}
+    data-title={title}
+    aria-label={`予告編を再生: ${title}`}
+  >
+    <img src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`} alt="" loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" />
+    <span class="absolute inset-0 flex items-center justify-center">
+      <span class="w-14 h-10 rounded-xl bg-accent/90 group-hover:bg-accent flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5 text-white" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.3 2.84A1.5 1.5 0 0 0 4 4.11v11.78a1.5 1.5 0 0 0 2.3 1.27l9.34-5.89a1.5 1.5 0 0 0 0-2.54L6.3 2.84Z" /></svg>
+      </span>
+    </span>
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".trailer-facade").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.className = "w-full aspect-video rounded-lg bg-black";
+      iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.youtubeId}?autoplay=1`;
+      iframe.title = btn.dataset.title ?? "";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allowFullscreen = true;
+      btn.replaceWith(iframe);
+    });
+  });
+</script>

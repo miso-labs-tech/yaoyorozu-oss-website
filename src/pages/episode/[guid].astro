@@ -3,21 +3,40 @@ import type { GetStaticPaths } from "astro";
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import EpisodeMetaLine from "../../components/EpisodeMetaLine.astro";
+import EpisodePlayer from "../../components/EpisodePlayer.astro";
 import PlatformButtons from "../../components/PlatformButtons.astro";
+import Trailer from "../../components/Trailer.astro";
 import TranscriptView from "../../components/Transcript.astro";
 import config from "../../../site.config.json";
 import type { EpisodeMeta } from "../../lib/types.ts";
-import { loadEpisodes, loadShow, loadTranscript } from "../../lib/data.ts";
-import { extractYouTubeId, formatEpisodeBody, plainText, truncate } from "../../lib/format.ts";
+import { loadChapters, loadEpisodes, loadShow, loadTranscript } from "../../lib/data.ts";
+import {
+  extractYouTubeId,
+  formatTimecode,
+  parseEpisodeTitle,
+  plainText,
+  splitShowNotes,
+  truncate,
+} from "../../lib/format.ts";
 
-export const getStaticPaths = (() =>
-  loadEpisodes().map((ep) => ({ params: { guid: ep.guid }, props: { ep } }))) satisfies GetStaticPaths;
+export const getStaticPaths = (() => {
+  const episodes = loadEpisodes(); // 新しい順
+  return episodes.map((ep, i) => ({
+    params: { guid: ep.guid },
+    props: { ep, newer: episodes[i - 1] ?? null, older: episodes[i + 1] ?? null },
+  }));
+}) satisfies GetStaticPaths;
 
-const { ep } = Astro.props as { ep: EpisodeMeta };
+const { ep, newer, older } = Astro.props as { ep: EpisodeMeta; newer: EpisodeMeta | null; older: EpisodeMeta | null };
 const show = loadShow();
 const transcript = loadTranscript(ep.guid);
+const chapters = loadChapters(ep.guid)?.chapters ?? [];
 const youtubeId = extractYouTubeId(ep.description);
+const { bodyHtml, links } = splitShowNotes(ep.description);
+const title = parseEpisodeTitle(ep.title);
 const description = truncate(plainText(ep.description), 200);
+const LINKS_PREVIEW = 6;
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "PodcastEpisode",
@@ -32,34 +51,137 @@ const jsonLd = {
 };
 ---
 <Base title={`${ep.title} | ${config.site.name}`} description={description} ogImage={show.imageUrl} ogType="article" jsonLd={jsonLd}>
-  <div class="fade-in-up">
-    <a href="/" class="inline-flex items-center gap-2 text-text-secondary hover:text-text-primary text-sm transition-colors mb-8">
+  <div class="fade-in-up flex flex-col gap-8">
+    <a href="/" class="inline-flex items-center gap-2 text-text-secondary hover:text-text-primary text-sm transition-colors">
       <Icon name="back" class="w-4 h-4" />
       エピソード一覧に戻る
     </a>
-    <article class="episode-card rounded-xl p-6 sm:p-8">
-      <div class="flex flex-col gap-5">
-        {youtubeId && (
-          <div class="aspect-video w-full overflow-hidden rounded-lg bg-black">
-            <iframe
-              class="w-full h-full"
-              src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
-              title={ep.title}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
-        )}
-        <h1 class="text-xl sm:text-2xl font-bold leading-snug text-text-primary">{ep.title}</h1>
+
+    <!-- ① 見出し -->
+    <header class="flex flex-col gap-3">
+      {title.number != null && <p class="font-mono text-sm text-accent tracking-wider">#{title.number}</p>}
+      <h1 class="text-2xl sm:text-3xl font-bold leading-snug text-text-primary">{title.main}</h1>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
         <EpisodeMetaLine pubDate={ep.pubDate} duration={ep.duration} />
-        <div class="rich-text text-sm sm:text-base text-text-secondary leading-relaxed break-words" set:html={formatEpisodeBody(ep.description)} />
-        <div class="flex flex-wrap gap-3 pt-2">
-          <PlatformButtons apple={ep.links.apple} spotify={ep.links.spotify} letter />
-        </div>
+        {title.guest && <span class="text-xs font-mono text-text-tertiary">ゲスト: <span class="text-text-secondary">{title.guest}</span></span>}
       </div>
-    </article>
-    {transcript && <TranscriptView guid={ep.guid} audioUrl={ep.audioUrl} transcript={transcript} />}
+    </header>
+
+    <!-- ② 聴く -->
+    <section class="episode-card rounded-xl p-5 sm:p-6" aria-label="エピソードを聴く">
+      <EpisodePlayer audioUrl={ep.audioUrl} title={ep.title}>
+        <div class="flex flex-wrap gap-2">
+          <PlatformButtons apple={ep.links.apple} spotify={ep.links.spotify} />
+        </div>
+      </EpisodePlayer>
+    </section>
+
+    <!-- ③ 概要 -->
+    {bodyHtml && (
+      <section aria-labelledby="about-heading">
+        <h2 id="about-heading" class="section-heading">概要</h2>
+        <div class="rich-text text-sm sm:text-base text-text-secondary leading-relaxed break-words" set:html={bodyHtml} />
+      </section>
+    )}
+
+    <!-- チャプター -->
+    {chapters.length > 0 && (
+      <section aria-labelledby="chapters-heading">
+        <h2 id="chapters-heading" class="section-heading">チャプター</h2>
+        <ol class="flex flex-col">
+          {chapters.map((c) => (
+            <li>
+              <a
+                href={`?t=${Math.floor(c.start)}`}
+                data-t={c.start}
+                class="group flex items-baseline gap-3 rounded-md px-2 py-1.5 -mx-2 hover:bg-surface-hover transition-colors"
+              >
+                <span class="font-mono text-xs text-accent tabular-nums w-14 flex-shrink-0">{formatTimecode(c.start)}</span>
+                <span class="text-sm sm:text-base text-text-primary group-hover:text-accent transition-colors">{c.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-2 text-xs text-text-tertiary">チャプターは文字起こしから自動で作っています。</p>
+      </section>
+    )}
+
+    <!-- ④ 話題に出たリンク -->
+    {links.length > 0 && (
+      <section aria-labelledby="links-heading">
+        <h2 id="links-heading" class="section-heading">話題に出たリンク<span class="ml-2 font-mono text-xs text-text-tertiary font-normal">{links.length}</span></h2>
+        <ul class="links-list grid sm:grid-cols-2 gap-x-6 gap-y-1.5" data-collapsed={links.length > LINKS_PREVIEW ? "true" : undefined}>
+          {links.map((l, i) => (
+            <li class:list={["min-w-0", { "links-rest": i >= LINKS_PREVIEW }]}>
+              <a href={l.url} target="_blank" rel="noopener noreferrer" class="group flex flex-col rounded-md px-2 py-1.5 -mx-2 hover:bg-surface-hover transition-colors">
+                <span class="text-sm text-text-primary group-hover:text-accent transition-colors">{l.label}</span>
+                <span class="text-xs text-text-tertiary truncate">{l.url.replace(/^https?:\/\//, "")}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        {links.length > LINKS_PREVIEW && (
+          <button type="button" class="links-more mt-3 text-sm text-accent hover:underline">すべて表示（{links.length} 件）</button>
+        )}
+      </section>
+    )}
+
+    <!-- ⑤ 予告編 -->
+    {youtubeId && (
+      <section aria-labelledby="trailer-heading">
+        <h2 id="trailer-heading" class="section-heading">予告編</h2>
+        <Trailer youtubeId={youtubeId} title={ep.title} />
+      </section>
+    )}
+
+    <!-- ⑥ 文字起こし -->
+    {transcript && (
+      <section aria-labelledby="transcript-heading" class="episode-card episode-card-static rounded-xl p-5 sm:p-6">
+        <h2 id="transcript-heading" class="section-heading">文字起こし</h2>
+        <TranscriptView guid={ep.guid} transcript={transcript} />
+      </section>
+    )}
+
+    <!-- ⑦ お便り・前後の回 -->
+    <footer class="flex flex-col gap-6">
+      {config.letter.enabled && (
+        <div class="flex flex-wrap items-center gap-3 text-sm text-text-secondary">
+          感想やご質問はこちらから
+          <a href={config.letter.url} target="_blank" rel="noopener noreferrer" class="platform-btn platform-btn-letter">
+            <Icon name="mail" />
+            <span>{config.letter.label}</span>
+          </a>
+        </div>
+      )}
+      <nav class="grid sm:grid-cols-2 gap-3" aria-label="前後のエピソード">
+        {older ? (
+          <a href={`/episode/${older.guid}`} class="episode-card rounded-xl p-4 flex flex-col gap-1">
+            <span class="text-xs text-text-tertiary">← 前の回</span>
+            <span class="text-sm font-semibold text-text-primary">{older.title}</span>
+          </a>
+        ) : <span />}
+        {newer && (
+          <a href={`/episode/${newer.guid}`} class="episode-card rounded-xl p-4 flex flex-col gap-1 sm:text-right">
+            <span class="text-xs text-text-tertiary">次の回 →</span>
+            <span class="text-sm font-semibold text-text-primary">{newer.title}</span>
+          </a>
+        )}
+      </nav>
+    </footer>
   </div>
 </Base>
+
+<style>
+  .links-list[data-collapsed="true"] .links-rest {
+    display: none;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".links-more").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      btn.previousElementSibling?.removeAttribute("data-collapsed");
+      btn.remove();
+    });
+  });
+</script>

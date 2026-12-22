@@ -133,3 +133,55 @@ export function formatTimecode(sec: number): string {
   const ss = String(s % 60).padStart(2, "0");
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 }
+
+export interface ShowNoteLink {
+  label: string;
+  url: string;
+}
+
+/**
+ * 概要欄を「本文」と「話題に出たリンク」に分ける。
+ * 箇条書きで URL を含む行をリンクとして取り出し、残りを本文にする。区切り線以降のフッターは捨てる。
+ */
+export function splitShowNotes(html: string): { bodyHtml: string; links: ShowNoteLink[] } {
+  let lines = html ? htmlToLines(html) : [];
+  const sep = lines.findIndex((l) => FOOTER_SEPARATOR_RE.test(l));
+  if (sep !== -1) lines = lines.slice(0, sep);
+  const links: ShowNoteLink[] = [];
+  const body: string[] = [];
+  // 「## 関連リンク」のような汎用の見出し。リンク名には使わず、本文からも外す
+  const LINK_HEADING = /^(#+\s*)?[【\[]?(関連|参考)?(リンク|URL|資料)(集|一覧)?[】\]]?[:：]?$/i;
+  const linkOf = (line: string) =>
+    line.match(/^[-*・•]\s+(.+)$/)?.[1].match(/^(.*?)[\s:：]*(https?:\/\/\S+)\s*$/) ?? null;
+  // 「## 見出し」の直後にリンクの箇条書きが続くとき、その見出しは URL だけの項目の名前に使う
+  let heading: string | null = null;
+  lines.forEach((line, i) => {
+    const h = line.match(/^#+\s*(.+)$/);
+    if (h && i + 1 < lines.length && linkOf(lines[i + 1])) {
+      heading = LINK_HEADING.test(line) ? null : h[1].trim();
+      return;
+    }
+    const m = linkOf(line);
+    if (m) {
+      const label = m[1].replace(/[\s\-—―:：]+$/, "").trim();
+      links.push({ label: label || heading || m[2], url: m[2] });
+    } else {
+      heading = null;
+      body.push(line);
+    }
+  });
+  // リンクを別に出すので、汎用の見出しだけの行は本文から外す
+  if (links.length) {
+    for (let i = body.length - 1; i >= 0; i--) if (LINK_HEADING.test(body[i])) body.splice(i, 1);
+  }
+  return { bodyHtml: linesToHtml(body), links };
+}
+
+/** 「#33 本題 | ゲスト」を分ける */
+export function parseEpisodeTitle(title: string): { number: number | null; main: string; guest: string | null } {
+  const m = title.match(/^\s*#(\d+)\s*(.*)$/);
+  const number = m ? Number(m[1]) : null;
+  const rest = m ? m[2] : title;
+  const i = rest.lastIndexOf(" | ");
+  return i === -1 ? { number, main: rest.trim(), guest: null } : { number, main: rest.slice(0, i).trim(), guest: rest.slice(i + 3).trim() };
+}
