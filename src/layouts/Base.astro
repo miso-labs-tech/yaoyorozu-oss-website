@@ -29,7 +29,9 @@ const {
   heroIsH1 = false,
 } = Astro.props;
 const HeroTitle = heroIsH1 ? "h1" : "p";
-const canonical = new URL(Astro.url.pathname, site.url).toString();
+// build.format: "file" のため pathname は "/episode/{guid}.html" や "/index.html" になる。配信時の URL に合わせる
+const pagePath = Astro.url.pathname.replace(/(\/index)?\.html$/, "") || "/";
+const canonical = new URL(pagePath, site.url).toString();
 const year = new Date().getFullYear();
 const fontsHref =
   "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap";
