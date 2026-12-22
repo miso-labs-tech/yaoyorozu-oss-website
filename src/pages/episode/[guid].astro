@@ -9,15 +9,8 @@ import Trailer from "../../components/Trailer.astro";
 import TranscriptView from "../../components/Transcript.astro";
 import config from "../../../site.config.json";
 import type { EpisodeMeta } from "../../lib/types.ts";
-import { loadChapters, loadEpisodes, loadShow, loadTranscript } from "../../lib/data.ts";
-import {
-  extractYouTubeId,
-  formatTimecode,
-  parseEpisodeTitle,
-  plainText,
-  splitShowNotes,
-  truncate,
-} from "../../lib/format.ts";
+import { loadEpisodes, loadShow, loadTranscript } from "../../lib/data.ts";
+import { extractYouTubeId, formatEpisodeBody, parseEpisodeTitle, plainText, truncate } from "../../lib/format.ts";
 
 export const getStaticPaths = (() => {
   const episodes = loadEpisodes(); // 新しい順
@@ -30,12 +23,10 @@ export const getStaticPaths = (() => {
 const { ep, newer, older } = Astro.props as { ep: EpisodeMeta; newer: EpisodeMeta | null; older: EpisodeMeta | null };
 const show = loadShow();
 const transcript = loadTranscript(ep.guid);
-const chapters = loadChapters(ep.guid)?.chapters ?? [];
 const youtubeId = extractYouTubeId(ep.description);
-const { bodyHtml, links } = splitShowNotes(ep.description);
+const bodyHtml = formatEpisodeBody(ep.description);
 const title = parseEpisodeTitle(ep.title);
 const description = truncate(plainText(ep.description), 200);
-const LINKS_PREVIEW = 6;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -69,7 +60,7 @@ const jsonLd = {
 
     <!-- ② 聴く -->
     <section class="episode-card rounded-xl p-5 sm:p-6" aria-label="エピソードを聴く">
-      <EpisodePlayer audioUrl={ep.audioUrl} title={ep.title}>
+      <EpisodePlayer audioUrl={ep.audioUrl}>
         <div class="flex flex-wrap gap-2">
           <PlatformButtons apple={ep.links.apple} spotify={ep.links.spotify} />
         </div>
@@ -84,49 +75,7 @@ const jsonLd = {
       </section>
     )}
 
-    <!-- チャプター -->
-    {chapters.length > 0 && (
-      <section aria-labelledby="chapters-heading">
-        <h2 id="chapters-heading" class="section-heading">チャプター</h2>
-        <ol class="flex flex-col">
-          {chapters.map((c) => (
-            <li>
-              <a
-                href={`?t=${Math.floor(c.start)}`}
-                data-t={c.start}
-                class="group flex items-baseline gap-3 rounded-md px-2 py-1.5 -mx-2 hover:bg-surface-hover transition-colors"
-              >
-                <span class="font-mono text-xs text-accent tabular-nums w-14 flex-shrink-0">{formatTimecode(c.start)}</span>
-                <span class="text-sm sm:text-base text-text-primary group-hover:text-accent transition-colors">{c.title}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-        <p class="mt-2 text-xs text-text-tertiary">チャプターは文字起こしから自動で作っています。</p>
-      </section>
-    )}
-
-    <!-- ④ 話題に出たリンク -->
-    {links.length > 0 && (
-      <section aria-labelledby="links-heading">
-        <h2 id="links-heading" class="section-heading">話題に出たリンク<span class="ml-2 font-mono text-xs text-text-tertiary font-normal">{links.length}</span></h2>
-        <ul class="links-list grid sm:grid-cols-2 gap-x-6 gap-y-1.5" data-collapsed={links.length > LINKS_PREVIEW ? "true" : undefined}>
-          {links.map((l, i) => (
-            <li class:list={["min-w-0", { "links-rest": i >= LINKS_PREVIEW }]}>
-              <a href={l.url} target="_blank" rel="noopener noreferrer" class="group flex flex-col rounded-md px-2 py-1.5 -mx-2 hover:bg-surface-hover transition-colors">
-                <span class="text-sm text-text-primary group-hover:text-accent transition-colors">{l.label}</span>
-                <span class="text-xs text-text-tertiary truncate">{l.url.replace(/^https?:\/\//, "")}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        {links.length > LINKS_PREVIEW && (
-          <button type="button" class="links-more mt-3 text-sm text-accent hover:underline">すべて表示（{links.length} 件）</button>
-        )}
-      </section>
-    )}
-
-    <!-- ⑤ 予告編 -->
+    <!-- ④ 予告編 -->
     {youtubeId && (
       <section aria-labelledby="trailer-heading">
         <h2 id="trailer-heading" class="section-heading">予告編</h2>
@@ -134,7 +83,7 @@ const jsonLd = {
       </section>
     )}
 
-    <!-- ⑥ 文字起こし -->
+    <!-- ⑤ 文字起こし -->
     {transcript && (
       <section aria-labelledby="transcript-heading" class="episode-card episode-card-static rounded-xl p-5 sm:p-6">
         <h2 id="transcript-heading" class="section-heading">文字起こし</h2>
@@ -142,7 +91,7 @@ const jsonLd = {
       </section>
     )}
 
-    <!-- ⑦ お便り・前後の回 -->
+    <!-- ⑥ お便り・前後の回 -->
     <footer class="flex flex-col gap-6">
       {config.letter.enabled && (
         <div class="flex flex-wrap items-center gap-3 text-sm text-text-secondary">
@@ -170,18 +119,3 @@ const jsonLd = {
     </footer>
   </div>
 </Base>
-
-<style>
-  .links-list[data-collapsed="true"] .links-rest {
-    display: none;
-  }
-</style>
-
-<script>
-  document.querySelectorAll<HTMLButtonElement>(".links-more").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      btn.previousElementSibling?.removeAttribute("data-collapsed");
-      btn.remove();
-    });
-  });
-</script>

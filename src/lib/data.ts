@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import path from "node:path";
-import type { EpisodeMeta, EpisodeChapters, Show, Transcript } from "./types.ts";
+import type { EpisodeMeta, Show, Transcript } from "./types.ts";
 
 const DATA_DIR = path.resolve(process.cwd(), "data");
 
@@ -21,9 +21,4 @@ export function loadEpisodes(): EpisodeMeta[] {
 export function loadTranscript(guid: string): Transcript | null {
   const file = path.join(DATA_DIR, "episodes", guid, "transcript.json");
   return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as Transcript) : null;
-}
-
-export function loadChapters(guid: string): EpisodeChapters | null {
-  const file = path.join(DATA_DIR, "episodes", guid, "chapters.json");
-  return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as EpisodeChapters) : null;
 }
