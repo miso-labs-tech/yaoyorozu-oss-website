@@ -82,12 +82,16 @@ export function formatRichText(html: string): string {
  */
 const FOOTER_SEPARATOR_RE = /^[\s\-—―─=*_·・•]{3,}$/;
 
-export function formatEpisodeBody(html: string): string {
-  if (!html) return "";
-  let lines = htmlToLines(html);
+/** 概要欄の本文（フッターを除いた行） */
+export function episodeBodyLines(html: string): string[] {
+  if (!html) return [];
+  const lines = htmlToLines(html);
   const sep = lines.findIndex((l) => FOOTER_SEPARATOR_RE.test(l));
-  if (sep !== -1) lines = lines.slice(0, sep);
-  return linesToHtml(lines);
+  return sep === -1 ? lines : lines.slice(0, sep);
+}
+
+export function formatEpisodeBody(html: string): string {
+  return linesToHtml(episodeBodyLines(html));
 }
 
 /** 一覧や meta description 用のプレーンテキスト */

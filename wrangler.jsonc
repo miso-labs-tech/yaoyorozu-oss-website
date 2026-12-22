@@ -1,12 +1,20 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "yaoyorozu-oss-website",
+  // /api/* と /mcp だけを Worker で処理し、それ以外は静的アセットを返す
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
   "routes": [{ "pattern": "yaoyorozu-oss.henteko07.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/mcp", "/mcp/"],
     // episode/{guid}.html を /episode/{guid} で配信する
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  // デプロイごとに検索データを読み直すために使う
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "observability": { "enabled": true }
 }

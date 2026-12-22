@@ -3,6 +3,32 @@
 Podcast「八百万のOSS」の公式サイト <https://yaoyorozu-oss.henteko07.com/> のソースです。
 
 RSS フィードから静的サイトをビルドし、Cloudflare Workers で配信します。各回のページには文字起こしを載せています。
+全エピソードの文字起こしは、AI エージェントからリモート MCP や API で検索できます。
+
+## AI エージェントから使う
+
+リモート MCP サーバー（Streamable HTTP、認証なし、読み取り専用）:
+
+```
+https://yaoyorozu-oss.henteko07.com/mcp
+```
+
+例: Claude Code なら `claude mcp add --transport http yaoyorozu-oss https://yaoyorozu-oss.henteko07.com/mcp`
+
+| ツール | 内容 |
+|---|---|
+| `search_transcripts` | 文字起こしをキーワードで検索。回・時刻・本文と、その時刻から再生できる URL を返す |
+| `list_episodes` | 回の一覧 |
+| `get_episode` | 1 回分の情報と概要欄 |
+| `get_transcript` | 1 回分の文字起こし（`from` / `to` 秒で範囲を指定できる） |
+
+ほかに、次の URL でも取れます。
+
+- `/api/search?q=検索語`（`episode`=回番号、`limit`、`offset`）、`/api/episodes`、`/api/episodes/{回番号または guid}`: JSON
+- `/llms.txt`: 番組の説明と全エピソードの一覧
+- `/episode/{guid}.md`: 1 回分の概要欄と文字起こし（Markdown）
+
+検索は、全角・半角、大文字・小文字、カタカナ・ひらがなの違いを無視します。空白で区切った語は、すべてが近く（前後数十秒）に出てくる箇所を探します。
 
 ## 仕組み
 
@@ -18,6 +44,8 @@ Apple Podcasts ───┴─ npm run sync ─→ data/ ─→ npm run build �
 - 各回の文字起こしは `data/episodes/{guid}/transcript.json` にあります（下の「文字起こし」）
 - `npm run build` は `data/` だけを読んで静的サイトを `dist/` に出力します（Astro）
 - 各回の URL は `/episode/{RSS の guid}` です。旧サイトと同じ URL を使い続けます
+- ビルドでは、検索用のデータ `dist/data/corpus.json` も作ります。`/api/*` と `/mcp` は Worker（`worker/`）が処理し、
+  このデータを読んで答えます。それ以外は静的アセットをそのまま返します
 
 ## GitHub Actions
 
@@ -57,7 +85,7 @@ Gemini のモデルは Variables の `GEMINI_MODEL` で変えられます（未�
 npm ci
 npm run sync      # data/ を最新の RSS に合わせる
 npm run dev       # http://localhost:4321
-npm run preview   # Workers と同じ配信方法で確認（wrangler dev）
+npm run preview   # Workers と同じ配信方法で確認（wrangler dev。/api と /mcp も動く）
 npm test
 npm run check
 npm run transcribe -- --guid <guid>   # 1回分を文字起こし（DEEPGRAM_API_KEY, GEMINI_API_KEY が必要）
