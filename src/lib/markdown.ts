@@ -43,6 +43,7 @@ export function llmsTxt(corpus: Corpus): string {
     `  - get_transcript: 1 回分の文字起こし（時刻の範囲を指定できる）`,
     `- 検索 API: ${base}/api/search?q=検索語 （episode=回番号、limit、offset）`,
     `- 回の一覧 API: ${base}/api/episodes 、1 回分: ${base}/api/episodes/{回番号または guid}`,
+    `- 使い方（人向け）: ${base}/ai`,
     `- データとコード: ${config.repository} （文字起こしの誤りの修正 PR を歓迎します）`,
     ``,
     `## エピソード（新しい順。リンク先は文字起こし付きの Markdown）`,

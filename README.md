@@ -13,6 +13,8 @@ RSS フィードから静的サイトをビルドし、Cloudflare Workers で配
 https://yaoyorozu-oss.henteko07.com/mcp
 ```
 
+使い方のページ: <https://yaoyorozu-oss.henteko07.com/ai>（ブラウザで `/mcp` を開いた場合もここに移ります）
+
 例: Claude Code なら `claude mcp add --transport http yaoyorozu-oss https://yaoyorozu-oss.henteko07.com/mcp`
 
 | ツール | 内容 |

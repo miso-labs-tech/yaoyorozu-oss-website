@@ -130,6 +130,16 @@
     color: var(--color-accent);
   }
 
+  /* AI エージェントから使う（MCP）への案内 */
+  .platform-btn-ai {
+    background: var(--color-text-primary);
+    color: var(--color-surface);
+    border: 1px solid var(--color-text-primary);
+  }
+  .platform-btn-ai:hover {
+    opacity: 0.85;
+  }
+
   .platform-btn-spotify {
     background: rgba(var(--accent-rgb), 0.08);
     color: var(--color-accent);

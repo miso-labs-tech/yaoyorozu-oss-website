@@ -2,6 +2,7 @@
 import config from "../../site.config.json";
 import type { Transcript } from "../lib/types.ts";
 import { formatTimecode } from "../lib/format.ts";
+import Icon from "./Icon.astro";
 
 interface Props {
   guid: string;
@@ -40,6 +41,10 @@ const engine = transcript.refinedBy
     自動の文字起こし（{engine}）のため、誤りを含みます。時刻を押すとその位置から再生します。
     誤りの修正は <a href={editUrl} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">GitHub</a> から歓迎しています。
   </p>
+  <a href="/ai" class="self-start inline-flex items-center gap-1.5 text-sm text-accent hover:underline">
+    <Icon name="sparkles" class="w-4 h-4" />
+    全エピソードの文字起こしを、AI エージェントから検索できます（MCP の使い方）
+  </a>
 </div>
 
 <style>

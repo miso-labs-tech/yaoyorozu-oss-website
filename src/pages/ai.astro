@@ -1,0 +1,143 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import config from "../../site.config.json";
+import { loadEpisodes } from "../lib/data.ts";
+
+const base = config.site.url;
+const mcpUrl = `${base}/mcp`;
+const count = loadEpisodes().length;
+
+const clients = [
+  {
+    name: "Claude Code",
+    note: "ターミナルで実行します。",
+    code: `claude mcp add --transport http yaoyorozu-oss ${mcpUrl}`,
+  },
+  {
+    name: "Claude（claude.ai・デスクトップアプリ）",
+    note: "設定の「コネクタ」から「カスタムコネクタを追加」を選び、名前と URL を入れます。",
+    code: mcpUrl,
+  },
+  {
+    name: "Cursor",
+    note: "~/.cursor/mcp.json（またはプロジェクトの .cursor/mcp.json）に追加します。",
+    code: JSON.stringify({ mcpServers: { "yaoyorozu-oss": { url: mcpUrl } } }, null, 2),
+  },
+  {
+    name: "VS Code",
+    note: ".vscode/mcp.json に追加します。",
+    code: JSON.stringify({ servers: { "yaoyorozu-oss": { type: "http", url: mcpUrl } } }, null, 2),
+  },
+];
+
+const tools = [
+  { name: "search_transcripts", desc: "全エピソードの文字起こしをキーワードで検索。回・時刻・本文と、その時刻から再生できる URL を返します" },
+  { name: "list_episodes", desc: "エピソードの一覧" },
+  { name: "get_episode", desc: "1 回分の情報と概要欄（話題・関連リンク）" },
+  { name: "get_transcript", desc: "1 回分の文字起こし。時刻の範囲を指定して、見つけた箇所の前後を読めます" },
+];
+
+const examples = [
+  "八百万のOSSで Hono のルーターについて話していたところを、時刻付きで教えて",
+  "八百万のOSSで ISUCON の話が出た回をまとめて",
+  "八百万のOSSの #25 で話していたベンチマークの取り方を要約して",
+];
+---
+<Base title={`AI エージェントから使う（MCP） | ${config.site.name}`} description={`${config.site.name}の全エピソードの文字起こしを、AI エージェントから MCP で検索できます。`}>
+  <div class="fade-in-up flex flex-col gap-10">
+    <header class="flex flex-col gap-3">
+      <p class="inline-flex items-center gap-1.5 font-mono text-xs text-accent tracking-wider"><Icon name="sparkles" class="w-4 h-4" />MCP</p>
+      <h1 class="text-2xl sm:text-3xl font-bold leading-snug text-text-primary">AI エージェントから使う</h1>
+      <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
+        {config.site.name}の全 {count} 回の文字起こしを、Claude などの AI エージェントから検索できます。
+        「あの話はどの回だったか」を探したり、話していた内容をまとめてもらったりできます。
+        リモート MCP サーバーなので、URL を登録するだけで使えます（認証なし・無料・読み取り専用）。
+      </p>
+    </header>
+
+    <section aria-labelledby="url-heading" class="flex flex-col gap-3">
+      <h2 id="url-heading" class="section-heading !mb-0">MCP サーバーの URL</h2>
+      <div class="flex items-stretch gap-2">
+        <code class="flex-1 min-w-0 rounded-lg border border-border-subtle bg-surface-raised px-4 py-3 font-mono text-sm text-text-primary break-all">{mcpUrl}</code>
+        <button type="button" class="copy-btn platform-btn platform-btn-apple" data-copy={mcpUrl}>
+          <Icon name="copy" /><span>コピー</span>
+        </button>
+      </div>
+    </section>
+
+    <section aria-labelledby="setup-heading">
+      <h2 id="setup-heading" class="section-heading">登録の仕方</h2>
+      <div class="flex flex-col gap-5">
+        {clients.map((c) => (
+          <div class="flex flex-col gap-2">
+            <h3 class="font-semibold text-text-primary">{c.name}</h3>
+            <p class="text-sm text-text-secondary">{c.note}</p>
+            <div class="relative">
+              <pre class="rounded-lg bg-[#1f1d1a] text-[#f4f1e8] px-4 py-3 pr-20 text-xs sm:text-sm font-mono overflow-x-auto"><code>{c.code}</code></pre>
+              <button type="button" class="copy-btn absolute top-2 right-2 rounded-md px-2 py-1 text-xs text-[#f4f1e8]/80 hover:text-[#f4f1e8] border border-[#f4f1e8]/20" data-copy={c.code}>
+                <span>コピー</span>
+              </button>
+            </div>
+          </div>
+        ))}
+        <p class="text-sm text-text-secondary">
+          ほかのツールでも、リモート MCP（Streamable HTTP）に対応していれば、上の URL を登録すれば使えます。
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="examples-heading">
+      <h2 id="examples-heading" class="section-heading">聞いてみる例</h2>
+      <ul class="flex flex-col gap-2">
+        {examples.map((e) => (
+          <li class="rounded-lg border border-border-subtle bg-surface-raised px-4 py-3 text-sm text-text-primary">{e}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="tools-heading">
+      <h2 id="tools-heading" class="section-heading">使えるツール</h2>
+      <dl class="flex flex-col gap-3">
+        {tools.map((t) => (
+          <div>
+            <dt class="font-mono text-sm text-accent">{t.name}</dt>
+            <dd class="text-sm text-text-secondary">{t.desc}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section aria-labelledby="other-heading">
+      <h2 id="other-heading" class="section-heading">MCP 以外の使い方</h2>
+      <div class="rich-text text-sm text-text-secondary"><ul>
+        <li><a class="text-accent hover:underline" href="/llms.txt">/llms.txt</a>: 番組の説明と全エピソードの一覧（各回の文字起こしの Markdown へのリンク付き）</li>
+        <li><a class="text-accent hover:underline" href="/api/search?q=Hono">/api/search?q=検索語</a>: 検索 API（JSON。episode=回番号、limit、offset）</li>
+        <li><a class="text-accent hover:underline" href="/api/episodes">/api/episodes</a>: エピソードの一覧（JSON）</li>
+      </ul></div>
+    </section>
+
+    <p class="text-xs text-text-tertiary leading-relaxed">
+      文字起こしは自動のため、誤りを含みます。誤りの修正は
+      <a href={config.repository} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">GitHub</a>
+      から歓迎しています。サーバーのコードもここで公開しています。
+    </p>
+  </div>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const label = btn.querySelector("span");
+      if (!label) return;
+      const original = label.textContent;
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+        label.textContent = "コピーしました";
+      } catch {
+        label.textContent = "コピーできませんでした";
+      }
+      setTimeout(() => (label.textContent = original), 1500);
+    });
+  });
+</script>

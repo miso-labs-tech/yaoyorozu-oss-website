@@ -108,6 +108,10 @@ const fontsHref =
                   </a>
                 ))}
               </div>
+              <a href="/ai" class="platform-btn platform-btn-ai">
+                <Icon name="sparkles" />
+                <span>AI エージェントから全エピソードを検索（MCP）</span>
+              </a>
             </div>
           </div>
         </div>
@@ -122,10 +126,10 @@ const fontsHref =
           </a>
           <nav class="flex items-center gap-1.5 flex-shrink-0" aria-label="番組を聴く・フォローする">
             {platforms.apple.enabled && (
-              <a href={platforms.apple.url} target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label={platforms.apple.label} title={platforms.apple.label}><Icon name="apple" class="w-4 h-4" /></a>
+              <a href={platforms.apple.url} target="_blank" rel="noopener noreferrer" class="icon-btn max-sm:hidden" aria-label={platforms.apple.label} title={platforms.apple.label}><Icon name="apple" class="w-4 h-4" /></a>
             )}
             {platforms.spotify.enabled && (
-              <a href={platforms.spotify.url} target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label={platforms.spotify.label} title={platforms.spotify.label}><Icon name="spotify" class="w-4 h-4" /></a>
+              <a href={platforms.spotify.url} target="_blank" rel="noopener noreferrer" class="icon-btn max-sm:hidden" aria-label={platforms.spotify.label} title={platforms.spotify.label}><Icon name="spotify" class="w-4 h-4" /></a>
             )}
             {platforms.rss.enabled && (
               <a href={platforms.rss.url} target="_blank" rel="noopener noreferrer" class="icon-btn max-sm:hidden" aria-label={platforms.rss.label} title={platforms.rss.url}><Icon name="rss" class="w-4 h-4" /></a>
@@ -133,6 +137,7 @@ const fontsHref =
             {social.map((s) => (
               <a href={s.url} target="_blank" rel="noopener noreferrer" class="icon-btn max-sm:hidden" aria-label={s.label} title={s.label}><Icon name={s.icon as "x"} class="w-4 h-4" /></a>
             ))}
+            <a href="/ai" class="icon-btn" aria-label="AI エージェントで検索（MCP）" title="AI エージェントで検索（MCP）"><Icon name="sparkles" class="w-4 h-4" /></a>
             {letter.enabled && (
               <a href={letter.url} target="_blank" rel="noopener noreferrer" class="platform-btn platform-btn-letter ml-1">
                 <Icon name="mail" />
@@ -162,6 +167,7 @@ const fontsHref =
           {social.map((s) => (
             <a href={s.url} target="_blank" rel="noopener noreferrer" class="hover:text-text-secondary transition-colors">{s.label}</a>
           ))}
+          <a href="/ai" class="hover:text-text-secondary transition-colors">MCP</a>
           <a href={config.repository} target="_blank" rel="noopener noreferrer" class="hover:text-text-secondary transition-colors">GitHub</a>
         </div>
       </div>

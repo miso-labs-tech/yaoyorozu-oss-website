@@ -11,6 +11,10 @@ export default {
     const getIndex = () => loadIndex(env, request);
     try {
       if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
+        // ブラウザで開いた人には、使い方のページを見せる
+        if (request.method === "GET" && request.headers.get("accept")?.includes("text/html")) {
+          return Response.redirect(new URL("/ai", url).toString(), 302);
+        }
         mcp ??= createMcp(getIndex);
         return await mcp.fetch(request);
       }
