@@ -91,17 +91,8 @@ const jsonLd = {
       </section>
     )}
 
-    <!-- ⑥ お便り・前後の回 -->
-    <footer class="flex flex-col gap-6">
-      {config.letter.enabled && (
-        <div class="flex flex-wrap items-center gap-3 text-sm text-text-secondary">
-          感想やご質問はこちらから
-          <a href={config.letter.url} target="_blank" rel="noopener noreferrer" class="platform-btn platform-btn-letter">
-            <Icon name="mail" />
-            <span>{config.letter.label}</span>
-          </a>
-        </div>
-      )}
+    <!-- ⑥ 前後の回 -->
+    <footer>
       <nav class="grid sm:grid-cols-2 gap-3" aria-label="前後のエピソード">
         {older ? (
           <a href={`/episode/${older.guid}`} class="episode-card rounded-xl p-4 flex flex-col gap-1">
