@@ -48,8 +48,7 @@ Gemini のモデルは Variables の `GEMINI_MODEL` で変えられます（未�
 - `start` / `end` は公開している音声の先頭からの秒です
 - 新しい回は `transcribe.yml` が Deepgram（nova-3）で文字起こしし、Gemini で誤認識・表記・句読点を整えます。
   整形ではセグメントの区切りと時刻は変えません。固有名詞のヒントとして、概要欄と `data/glossary.json` を渡します
-- #1〜#33 は [podcast-db](https://github.com/henteko/podcast-db)（同じく Deepgram nova-3）で作ったものを
-  `npm run import:podcast-db` で取り込みました（Gemini での整形はしていません）
+- #1〜#33 は、同じく Deepgram（nova-3）で文字起こしした VTT を `npm run import:vtt` で取り込んだものです
 - 誤りの修正は `transcript.json` を直接直す Pull Request で歓迎しています
 
 ## 開発

@@ -2,7 +2,7 @@
  * 文字起こしが無い回を、Deepgram で文字起こしし、Gemini で整形して
  * data/episodes/{guid}/transcript.json に書き出す（GitHub Actions で新しい回に使う）。
  *
- * Deepgram の設定は podcast-db（deepgram-cli）と同じ: nova-3・日本語・句読点あり。
+ * Deepgram の設定: nova-3・日本語・句読点あり。
  *
  *   DEEPGRAM_API_KEY=... GEMINI_API_KEY=... npm run transcribe
  *   npm run transcribe -- --limit 2         # 一度に処理する回数（既定 1）
