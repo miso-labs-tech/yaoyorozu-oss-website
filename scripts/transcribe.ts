@@ -49,12 +49,21 @@ async function deepgram(audioUrl: string, apiKey: string): Promise<TimedToken[]>
   return words.map((w) => ({ text: w.punctuated_word ?? w.word, start: w.start, end: w.end }));
 }
 
+/** キーが使えるかを、料金のかからない API で確かめる（無効なら失敗させて気づけるようにする） */
+async function checkDeepgramKey(apiKey: string): Promise<void> {
+  const res = await fetch("https://api.deepgram.com/v1/projects", { headers: { Authorization: `Token ${apiKey}` } });
+  if (!res.ok) throw new Error(`DEEPGRAM_API_KEY is not valid (${res.status}): ${await res.text()}`);
+  const { projects } = (await res.json()) as { projects?: unknown[] };
+  console.log(`Deepgram API key OK (${projects?.length ?? 0} project(s))`);
+}
+
 async function main() {
   const deepgramKey = process.env.DEEPGRAM_API_KEY;
   if (!deepgramKey) {
     console.log("DEEPGRAM_API_KEY is not set; skipping transcription");
     return;
   }
+  await checkDeepgramKey(deepgramKey);
   const geminiKey = process.env.GEMINI_API_KEY;
   const geminiModel = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
   const limit = Number(arg("limit") ?? 1);
