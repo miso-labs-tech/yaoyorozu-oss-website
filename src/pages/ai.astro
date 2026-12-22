@@ -2,11 +2,9 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import config from "../../site.config.json";
-import { loadEpisodes } from "../lib/data.ts";
 
 const base = config.site.url;
 const mcpUrl = `${base}/mcp`;
-const count = loadEpisodes().length;
 
 const tools = [
   { name: "search_transcripts", desc: "全エピソードの文字起こしをキーワードで検索。回・時刻・本文と、その時刻から再生できる URL を返します" },
@@ -27,7 +25,7 @@ const examples = [
       <p class="inline-flex items-center gap-1.5 font-mono text-xs text-accent tracking-wider"><Icon name="sparkles" class="w-4 h-4" />MCP</p>
       <h1 class="text-2xl sm:text-3xl font-bold leading-snug text-text-primary">AI エージェントから使う</h1>
       <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
-        {config.site.name}の全 {count} 回の文字起こしを、Claude などの AI エージェントから検索できます。
+        {config.site.name}の全エピソードの文字起こしを、Claude などの AI エージェントから検索できます。
         「あの話はどの回だったか」を探したり、話していた内容をまとめてもらったりできます。
         リモート MCP サーバーなので、URL を登録するだけで使えます（認証なし・無料・読み取り専用）。
       </p>
