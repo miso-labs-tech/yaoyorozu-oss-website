@@ -4,9 +4,10 @@ import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import EpisodeMetaLine from "../../components/EpisodeMetaLine.astro";
 import PlatformButtons from "../../components/PlatformButtons.astro";
+import TranscriptView from "../../components/Transcript.astro";
 import config from "../../../site.config.json";
 import type { EpisodeMeta } from "../../lib/types.ts";
-import { loadEpisodes, loadShow } from "../../lib/data.ts";
+import { loadEpisodes, loadShow, loadTranscript } from "../../lib/data.ts";
 import { extractYouTubeId, formatEpisodeBody, plainText, truncate } from "../../lib/format.ts";
 
 export const getStaticPaths = (() =>
@@ -14,6 +15,7 @@ export const getStaticPaths = (() =>
 
 const { ep } = Astro.props as { ep: EpisodeMeta };
 const show = loadShow();
+const transcript = loadTranscript(ep.guid);
 const youtubeId = extractYouTubeId(ep.description);
 const description = truncate(plainText(ep.description), 200);
 const jsonLd = {
@@ -58,5 +60,6 @@ const jsonLd = {
         </div>
       </div>
     </article>
+    {transcript && <TranscriptView guid={ep.guid} audioUrl={ep.audioUrl} transcript={transcript} />}
   </div>
 </Base>

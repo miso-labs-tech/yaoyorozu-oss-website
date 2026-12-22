@@ -27,3 +27,26 @@ export interface EpisodeMeta {
     apple?: string;
   };
 }
+
+/** data/episodes/{guid}/transcript.json */
+export interface Transcript {
+  source: {
+    /** 文字起こしに使ったもの（例: "deepgram"） */
+    engine: string;
+    model: string;
+    language: string;
+  };
+  /** 文字起こしの後に LLM で整形した場合、その情報 */
+  refinedBy?: {
+    engine: string;
+    model: string;
+  };
+  segments: TranscriptSegment[];
+}
+
+export interface TranscriptSegment {
+  /** 公開音声の先頭からの秒 */
+  start: number;
+  end: number;
+  text: string;
+}

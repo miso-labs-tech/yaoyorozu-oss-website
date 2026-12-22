@@ -124,3 +124,12 @@ export function formatDuration(duration: string): string {
   const [h, m, s] = parts;
   return h > 0 ? `${h}時間${m}分` : `${m}分${s}秒`;
 }
+
+/** 秒を「12:34」「1:02:03」の形にする */
+export function formatTimecode(sec: number): string {
+  const s = Math.floor(sec);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = String(s % 60).padStart(2, "0");
+  return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+}

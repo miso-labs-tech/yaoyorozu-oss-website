@@ -1,0 +1,112 @@
+---
+import config from "../../site.config.json";
+import type { Transcript } from "../lib/types.ts";
+import { formatTimecode } from "../lib/format.ts";
+
+interface Props {
+  guid: string;
+  audioUrl: string;
+  transcript: Transcript;
+}
+const { guid, audioUrl, transcript } = Astro.props;
+const editUrl = `${config.repository}/blob/main/data/episodes/${guid}/transcript.json`;
+const engine = transcript.refinedBy
+  ? `${transcript.source.engine} で文字起こしし、${transcript.refinedBy.engine} で整形`
+  : `${transcript.source.engine} で文字起こし`;
+---
+<section class="mt-10" aria-labelledby="transcript-heading">
+  <div class="flex items-center gap-4 mb-4">
+    <h2 id="transcript-heading" class="font-display text-xl sm:text-2xl font-bold">文字起こし</h2>
+    <div class="flex-1 h-px bg-border-subtle"></div>
+  </div>
+  <div class="sticky top-0 z-10 -mx-1 px-1 py-3 bg-surface/95 backdrop-blur">
+    <audio id="episode-audio" class="w-full" controls preload="none" src={audioUrl}></audio>
+  </div>
+  <p class="text-xs text-text-tertiary mt-2 mb-4">
+    自動の文字起こし（{engine}）のため、誤りを含みます。時刻を押すとその位置から再生します。
+    誤りの修正は <a href={editUrl} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">GitHub</a> から歓迎しています。
+  </p>
+  <details class="episode-card rounded-xl p-5 sm:p-6 group" id="transcript">
+    <summary class="cursor-pointer select-none text-sm font-semibold text-text-secondary hover:text-text-primary">
+      <span class="group-open:hidden">全文を表示（{transcript.segments.length} 段落）</span>
+      <span class="hidden group-open:inline">全文を閉じる</span>
+    </summary>
+    <div class="transcript mt-4 flex flex-col gap-2 text-sm sm:text-base leading-relaxed text-text-secondary">
+      {transcript.segments.map((s) => (
+        <p class="transcript-seg" id={`t-${Math.floor(s.start)}`} data-start={s.start}>
+          <a href={`?t=${Math.floor(s.start)}`} class="ts font-mono text-xs text-accent hover:underline mr-2 tabular-nums" data-t={s.start}>{formatTimecode(s.start)}</a>{s.text}
+        </p>
+      ))}
+    </div>
+  </details>
+</section>
+
+<style>
+  .transcript-seg.is-current {
+    color: var(--color-text-primary);
+    background: rgba(var(--accent-rgb), 0.06);
+    border-radius: 0.375rem;
+  }
+  .transcript-seg {
+    padding: 0.125rem 0.375rem;
+    scroll-margin-top: 6rem;
+  }
+</style>
+
+<script>
+  const audio = document.getElementById("episode-audio") as HTMLAudioElement | null;
+  const details = document.getElementById("transcript") as HTMLDetailsElement | null;
+  const segs = [...document.querySelectorAll<HTMLElement>(".transcript-seg")];
+  const starts = segs.map((el) => Number(el.dataset.start));
+
+  function seek(t: number, play = true) {
+    if (!audio) return;
+    audio.currentTime = t;
+    if (play) audio.play().catch(() => {});
+  }
+
+  // 時刻を押すとその位置から再生する（リンクは ?t= でも共有できる）
+  document.addEventListener("click", (e) => {
+    const a = (e.target as Element | null)?.closest<HTMLAnchorElement>("a.ts");
+    if (!a) return;
+    e.preventDefault();
+    const t = Number(a.dataset.t);
+    history.replaceState(null, "", `?t=${Math.floor(t)}`);
+    seek(t);
+  });
+
+  // ?t=123 で開かれたら、その位置の段落を開いて見せ、再生位置を合わせる
+  const t = Number(new URLSearchParams(location.search).get("t"));
+  if (Number.isFinite(t) && t > 0 && audio) {
+    if (details) details.open = true;
+    audio.preload = "metadata";
+    audio.addEventListener("loadedmetadata", () => seek(t, false), { once: true });
+    audio.load();
+    const i = findIndex(t);
+    if (i >= 0) segs[i].scrollIntoView({ block: "center" });
+  }
+
+  function findIndex(time: number): number {
+    let lo = 0;
+    let hi = starts.length - 1;
+    let ans = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (starts[mid] <= time) {
+        ans = mid;
+        lo = mid + 1;
+      } else hi = mid - 1;
+    }
+    return ans;
+  }
+
+  // 再生中の段落を強調する
+  let current = -1;
+  audio?.addEventListener("timeupdate", () => {
+    const i = findIndex(audio.currentTime);
+    if (i === current) return;
+    if (current >= 0) segs[current]?.classList.remove("is-current");
+    if (i >= 0) segs[i].classList.add("is-current");
+    current = i;
+  });
+</script>

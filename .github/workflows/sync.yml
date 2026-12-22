@@ -7,8 +7,9 @@ on:
     - cron: "*/30 * * * *"
   workflow_dispatch:
 
+# data/ にコミットするワークフローは同時に動かさない
 concurrency:
-  group: sync
+  group: data
   cancel-in-progress: false
 
 permissions:
@@ -38,6 +39,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
           git commit -m "Sync RSS: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
           git push
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 

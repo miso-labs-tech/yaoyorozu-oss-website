@@ -1,0 +1,68 @@
+name: Transcribe
+
+# 文字起こしが無い回（新しい回）を Deepgram で文字起こしし、Gemini で整形してコミットする。
+on:
+  schedule:
+    - cron: "15 * * * *"
+  workflow_dispatch:
+    inputs:
+      guid:
+        description: 作り直す回の guid（空なら文字起こしが無い回）
+        required: false
+        type: string
+
+# data/ にコミットするワークフローは同時に動かさない
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Transcribe
+        run: |
+          if [ -n "$GUID" ]; then
+            npm run transcribe -- --guid "$GUID"
+          else
+            npm run transcribe -- --limit 1
+          fi
+        env:
+          GUID: ${{ inputs.guid }}
+          DEEPGRAM_API_KEY: ${{ secrets.DEEPGRAM_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      - id: commit
+        name: Commit changes
+        run: |
+          if git diff --quiet -- data && [ -z "$(git ls-files --others --exclude-standard -- data)" ]; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "Add transcript: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
+          git push
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: transcribe
+    if: needs.transcribe.outputs.sha != ''
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.transcribe.outputs.sha }}
+    secrets: inherit

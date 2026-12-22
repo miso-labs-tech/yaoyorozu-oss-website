@@ -1,0 +1,8 @@
+{
+  "description": "文字起こしの整形で使う用語集。誤認識されやすい固有名詞を正しい表記で書く。",
+  "speakers": [
+    { "name": "catatsuy", "note": "ホスト。「かたついさん」「片辻さん」などと誤認識されやすい" },
+    { "name": "へんてこ", "note": "ホスト（henteko）" }
+  ],
+  "terms": ["OSS", "PHP", "GitHub", "nginx", "memcached", "Go", "Rust", "ISUCON"]
+}

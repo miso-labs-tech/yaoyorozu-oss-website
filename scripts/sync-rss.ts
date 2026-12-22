@@ -4,30 +4,14 @@
  *   data/episodes/{guid}/meta.json
  * 内容が変わらなければファイルは書き換えない（cron で差分があるときだけコミットするため）。
  */
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import config from "../site.config.json" with { type: "json" };
 import type { EpisodeMeta } from "../src/lib/types.ts";
 import { parseFeed } from "./lib/rss.ts";
 import { fetchAppleEpisodes, matchApple } from "./lib/apple.ts";
-
-const DATA_DIR = path.resolve(import.meta.dirname, "../data");
-const EPISODES_DIR = path.join(DATA_DIR, "episodes");
-
-async function readJson<T>(file: string): Promise<T | null> {
-  if (!existsSync(file)) return null;
-  return JSON.parse(await readFile(file, "utf8")) as T;
-}
-
-/** 変わったときだけ書く。書いたら true */
-async function writeJsonIfChanged(file: string, value: unknown): Promise<boolean> {
-  const next = JSON.stringify(value, null, 2) + "\n";
-  if (existsSync(file) && (await readFile(file, "utf8")) === next) return false;
-  await mkdir(path.dirname(file), { recursive: true });
-  await writeFile(file, next);
-  return true;
-}
+import { DATA_DIR, EPISODES_DIR, episodeFile, readJson, writeJsonIfChanged } from "./lib/files.ts";
 
 async function main() {
   const res = await fetch(config.feed.rss);
@@ -47,7 +31,7 @@ async function main() {
   if (await writeJsonIfChanged(path.join(DATA_DIR, "show.json"), show)) changed.push("show.json");
 
   for (const { spotifyUrl, ...ep } of episodes) {
-    const file = path.join(EPISODES_DIR, ep.guid, "meta.json");
+    const file = episodeFile(ep.guid, "meta.json");
     const prev = await readJson<EpisodeMeta>(file);
     const apple = appleMatches.get(ep.guid)?.trackViewUrl ?? prev?.links.apple;
     const meta: EpisodeMeta = {
