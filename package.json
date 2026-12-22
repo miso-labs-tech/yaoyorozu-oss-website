@@ -17,8 +17,7 @@
     "test": "vitest run",
     "transcribe": "tsx scripts/transcribe.ts",
     "refine": "tsx scripts/refine.ts",
-    "import:vtt": "tsx scripts/import-vtt.ts",
-    "chapters": "tsx scripts/chapters.ts"
+    "import:vtt": "tsx scripts/import-vtt.ts"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

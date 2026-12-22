@@ -50,15 +50,3 @@ export interface TranscriptSegment {
   end: number;
   text: string;
 }
-
-/** data/episodes/{guid}/chapters.json（文字起こしから LLM で生成） */
-export interface EpisodeChapters {
-  generatedBy: { engine: string; model: string };
-  chapters: Chapter[];
-}
-
-export interface Chapter {
-  /** 公開音声の先頭からの秒（文字起こしのセグメントの開始時刻に合わせる） */
-  start: number;
-  title: string;
-}
