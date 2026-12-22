@@ -22,6 +22,12 @@
 }
 
 @layer base {
+  /* Tailwind v4 の preflight はボタンのカーソルを既定（矢印）にするので、押せるものは指にする */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
   html {
     scroll-behavior: smooth;
   }
