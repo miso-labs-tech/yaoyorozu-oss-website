@@ -1,12 +1,12 @@
-name: Summarize
+name: Chapters
 
-# 文字起こしから 3 行の要約とチャプターを Gemini で作る（手動実行）。
+# 文字起こしからチャプターを Gemini で作る（手動実行）。
 # commit を外すと、結果をコミットせずに成果物（artifact）として保存する（お試し用）。
 on:
   workflow_dispatch:
     inputs:
       guid:
-        description: 作る回の guid（カンマ区切りで複数可。空なら summary.json が無い回を新しい順に）
+        description: 作る回の guid（カンマ区切りで複数可。空なら chapters.json が無い回を新しい順に）
         required: false
         type: string
       limit:
@@ -29,7 +29,7 @@ permissions:
   contents: write
 
 jobs:
-  summarize:
+  chapters:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     outputs:
@@ -41,12 +41,12 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
-      - name: Summarize
+      - name: Generate chapters
         run: |
           if [ -n "$GUID" ]; then
-            npm run summarize -- --guid "$GUID"
+            npm run chapters -- --guid "$GUID"
           else
-            npm run summarize -- --all --limit "$LIMIT"
+            npm run chapters -- --all --limit "$LIMIT"
           fi
         env:
           GUID: ${{ inputs.guid }}
@@ -57,8 +57,8 @@ jobs:
         if: ${{ !cancelled() && !inputs.commit }}
         uses: actions/upload-artifact@v7
         with:
-          name: summaries
-          path: data/episodes/*/summary.json
+          name: chapters
+          path: data/episodes/*/chapters.json
       - id: commit
         name: Commit changes
         if: ${{ !cancelled() && inputs.commit }}
@@ -70,15 +70,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          git commit -m "Add summaries: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -m "Add chapters: $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase
           git push
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   deploy:
-    needs: summarize
-    if: ${{ !cancelled() && needs.summarize.outputs.sha != '' }}
+    needs: chapters
+    if: ${{ !cancelled() && needs.chapters.outputs.sha != '' }}
     uses: ./.github/workflows/deploy.yml
     with:
-      ref: ${{ needs.summarize.outputs.sha }}
+      ref: ${{ needs.chapters.outputs.sha }}
     secrets: inherit

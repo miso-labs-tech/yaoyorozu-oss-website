@@ -51,11 +51,9 @@ export interface TranscriptSegment {
   text: string;
 }
 
-/** data/episodes/{guid}/summary.json（文字起こしから LLM で生成） */
-export interface EpisodeSummary {
+/** data/episodes/{guid}/chapters.json（文字起こしから LLM で生成） */
+export interface EpisodeChapters {
   generatedBy: { engine: string; model: string };
-  /** 3 行の要約 */
-  summary: string[];
   chapters: Chapter[];
 }
 

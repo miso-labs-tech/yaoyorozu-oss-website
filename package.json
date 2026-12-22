@@ -18,7 +18,7 @@
     "transcribe": "tsx scripts/transcribe.ts",
     "refine": "tsx scripts/refine.ts",
     "import:vtt": "tsx scripts/import-vtt.ts",
-    "summarize": "tsx scripts/summarize.ts"
+    "chapters": "tsx scripts/chapters.ts"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

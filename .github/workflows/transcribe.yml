@@ -1,6 +1,6 @@
 name: Transcribe
 
-# 文字起こしが無い回（新しい回）を Deepgram で文字起こしし、Gemini で整形・要約してコミットする。
+# 文字起こしが無い回（新しい回）を Deepgram で文字起こしし、Gemini で整形・チャプターを作ってコミットする。
 on:
   schedule:
     - cron: "15 * * * *"
@@ -44,11 +44,11 @@ jobs:
           DEEPGRAM_API_KEY: ${{ secrets.DEEPGRAM_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-      - name: Summarize
-        # 新しく文字起こしした回があるときだけ、要約とチャプターを作る
+      - name: Generate chapters
+        # 新しく文字起こしした回があるときだけ、チャプターを作る
         run: |
           for f in $(git status --porcelain -- data | grep transcript.json | awk '{print $2}'); do
-            npm run summarize -- --guid "$(basename "$(dirname "$f")")"
+            npm run chapters -- --guid "$(basename "$(dirname "$f")")"
           done
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
