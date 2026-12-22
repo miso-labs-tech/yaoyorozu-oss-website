@@ -1,0 +1,14 @@
+{
+  "guid": "65ff1bec-d137-4c45-a400-d61624f8e558",
+  "number": 6,
+  "title": "#6 ブラウザに巨大JSONが眠ってる？巨大データで見るブラウザの裏側",
+  "description": "<p>毎日使っているのに、ブラウザが中で何をしているか実はよく知らない——そんな話から始まる今回。</p><p><br></p><p>catatsuyが取り上げるのは、ChromiumやFirefoxが裏側で扱っている「巨大なデータ」です。</p><p><br></p><p>ブラウザはHTMLを描画するだけでなく、HTTPSへ強制するドメイン一覧、危険URLのリスト、証明書の失効情報、よく使われるリソースURLパターンなど、さまざまな補助データを持っています。しかし、それらを単純な巨大リストとしてそのまま持つのは難しく、毎回サーバーへ問い合わせるのもレイテンシやプライバシーの問題があります。</p><p><br></p><p>今回はHSTS Preload、Google Safe Browsing、CRLite、Pervasive resource URL patternsなどを題材に、巨大なデータをブラウザがどう持ち、どう配り、どう高速に判定しているのかを話しました。</p><p><br></p><p>HSTS Preloadのドメイン一覧とsuffix判定、Safe Browsingのhash prefix、CRLiteのBloom Filter cascade、そしてURL patternによるリソースURLの扱いなど、暗号やTLSだけではない、ブラウザを支えるデータ構造と配布設計を覗いていきます。</p><p><br></p><p>trie treeやBloom Filterといったデータ構造の話も出てきますが、完全な仕様解説ではなく、ブラウザの裏側にある設計の面白さを見ていく回です。</p><p><br></p><p>ブラウザの中身に興味が湧いてくる、盛りだくさんなお話です。</p><p><br></p><p>* Chromium: https://www.chromium.org/</p><p>* Firefox: https://www.mozilla.org/firefox/</p><p>* HSTS Preload: https://hstspreload.org/</p><p>* Google Safe Browsing: https://safebrowsing.google.com/</p><p>* CRLite（Firefox）: https://github.com/mozilla/crlite</p><p>* Certificate Transparency: https://certificate.transparency.dev/</p><p>* Trie: https://en.wikipedia.org/wiki/Trie</p><p>* Bloom Filter: https://en.wikipedia.org/wiki/Bloom_filter</p><p>* Pervasive resource URL patterns: https://chromium.googlesource.com/chromium/src/+/HEAD/services/network/pervasive_resources</p><p>* Brotli: https://github.com/google/brotli</p><p>* Zstandard (zstd): https://github.com/facebook/zstd</p><p>* Hono: https://hono.dev/</p><p>* jQuery: https://jquery.com/</p><p>* Rust: https://www.rust-lang.org/</p><p><br></p><p>─────────────</p><p>YouTube: https://youtu.be/NH1yseBycOw</p><p>Web: https://yaoyorozu-oss.henteko07.com/</p><p>X: https://x.com/yaoyorozu_oss</p>",
+  "pubDate": "2026-06-09T15:00:00.000Z",
+  "duration": "01:04:31",
+  "durationSec": 3871,
+  "audioUrl": "https://anchor.fm/s/11212b19c/podcast/play/121205734/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-5-9%2F19ad0efa-2178-212f-36c9-a4cb385d2f08.mp3",
+  "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/yaoyorozu-oss/episodes/6-JSON-e3khdh6",
+    "apple": "https://podcasts.apple.com/us/podcast/6-%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E3%81%AB%E5%B7%A8%E5%A4%A7json%E3%81%8C%E7%9C%A0%E3%81%A3%E3%81%A6%E3%82%8B-%E5%B7%A8%E5%A4%A7%E3%83%87%E3%83%BC%E3%82%BF%E3%81%A7%E8%A6%8B%E3%82%8B%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E3%81%AE%E8%A3%8F%E5%81%B4/id1896371641?i=1000771884552"
+  }
+}

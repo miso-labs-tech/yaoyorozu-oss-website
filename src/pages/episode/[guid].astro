@@ -1,0 +1,62 @@
+---
+import type { GetStaticPaths } from "astro";
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import EpisodeMetaLine from "../../components/EpisodeMetaLine.astro";
+import PlatformButtons from "../../components/PlatformButtons.astro";
+import config from "../../../site.config.json";
+import type { EpisodeMeta } from "../../lib/types.ts";
+import { loadEpisodes, loadShow } from "../../lib/data.ts";
+import { extractYouTubeId, formatEpisodeBody, plainText, truncate } from "../../lib/format.ts";
+
+export const getStaticPaths = (() =>
+  loadEpisodes().map((ep) => ({ params: { guid: ep.guid }, props: { ep } }))) satisfies GetStaticPaths;
+
+const { ep } = Astro.props as { ep: EpisodeMeta };
+const show = loadShow();
+const youtubeId = extractYouTubeId(ep.description);
+const description = truncate(plainText(ep.description), 200);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "PodcastEpisode",
+  name: ep.title,
+  description,
+  datePublished: ep.pubDate,
+  url: new URL(`/episode/${ep.guid}`, config.site.url).toString(),
+  ...(ep.number != null ? { episodeNumber: ep.number } : {}),
+  ...(ep.durationSec ? { timeRequired: `PT${ep.durationSec}S` } : {}),
+  associatedMedia: { "@type": "MediaObject", contentUrl: ep.audioUrl },
+  partOfSeries: { "@type": "PodcastSeries", name: config.site.name, url: config.site.url },
+};
+---
+<Base title={`${ep.title} | ${config.site.name}`} description={description} ogImage={show.imageUrl} ogType="article" jsonLd={jsonLd}>
+  <div class="fade-in-up">
+    <a href="/" class="inline-flex items-center gap-2 text-text-secondary hover:text-text-primary text-sm transition-colors mb-8">
+      <Icon name="back" class="w-4 h-4" />
+      エピソード一覧に戻る
+    </a>
+    <article class="episode-card rounded-xl p-6 sm:p-8">
+      <div class="flex flex-col gap-5">
+        {youtubeId && (
+          <div class="aspect-video w-full overflow-hidden rounded-lg bg-black">
+            <iframe
+              class="w-full h-full"
+              src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+              title={ep.title}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        )}
+        <h1 class="text-xl sm:text-2xl font-bold leading-snug text-text-primary">{ep.title}</h1>
+        <EpisodeMetaLine pubDate={ep.pubDate} duration={ep.duration} />
+        <div class="rich-text text-sm sm:text-base text-text-secondary leading-relaxed break-words" set:html={formatEpisodeBody(ep.description)} />
+        <div class="flex flex-wrap gap-3 pt-2">
+          <PlatformButtons apple={ep.links.apple} spotify={ep.links.spotify} letter />
+        </div>
+      </div>
+    </article>
+  </div>
+</Base>

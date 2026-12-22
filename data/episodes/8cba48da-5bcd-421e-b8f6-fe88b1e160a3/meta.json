@@ -1,0 +1,14 @@
+{
+  "guid": "8cba48da-5bcd-421e-b8f6-fe88b1e160a3",
+  "number": 2,
+  "title": "#2 なぜ自分で nginx をビルドするのか？ — nginx-build の世界",
+  "description": "<p>apt で入る nginx で大抵は事足りる。でも「この機能を使いたい」「最新の OpenSSL じゃないと動かない」となった瞬間、自分でコンパイルする世界が待っています。</p><p><br></p><p>今回は catatsuy がメンテナンスする nginx-build を題材に、henteko が「そもそも、なんでビルドが必要なの？」と素朴に切り込みます。スタティックモジュールの話から、catatsuy が個人 VPS で ECH を動かすために加えた機能まで、nginx のディープな運用に興味がある人にぜひ。</p><p><br></p><p>https://github.com/cubicdaiya/nginx-build</p>",
+  "pubDate": "2026-05-12T15:58:49.000Z",
+  "duration": "00:33:27",
+  "durationSec": 2007,
+  "audioUrl": "https://anchor.fm/s/11212b19c/podcast/play/119884191/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-12%2Fa3f435df-32f4-b6bc-ba86-213917ce6050.mp3",
+  "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/yaoyorozu-oss/episodes/2--nginx---nginx-build-e3j92uv",
+    "apple": "https://podcasts.apple.com/us/podcast/2-%E3%81%AA%E3%81%9C%E8%87%AA%E5%88%86%E3%81%A7-nginx-%E3%82%92%E3%83%93%E3%83%AB%E3%83%89%E3%81%99%E3%82%8B%E3%81%AE%E3%81%8B-nginx-build-%E3%81%AE%E4%B8%96%E7%95%8C/id1896371641?i=1000767426920"
+  }
+}

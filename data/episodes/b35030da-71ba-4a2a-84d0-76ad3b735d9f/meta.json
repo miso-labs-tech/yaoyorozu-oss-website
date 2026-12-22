@@ -1,0 +1,14 @@
+{
+  "guid": "b35030da-71ba-4a2a-84d0-76ad3b735d9f",
+  "number": 10,
+  "title": "#10 なぜMeetやZoomで録らないのか —— ポッドキャスト収録の技術",
+  "description": "<p>Meetの録画じゃダメなの？——ダメなんです。音質の劣化、そして何より話者ごとにトラックを分離できないから。</p><p><br></p><p>今回はhentekoが「八百万のOSS」を支える自作ツール群を解説します。ブラウザだけで収録できる「Maycast Room」、非破壊編集にこだわったmacOSアプリ「Maycast Studio」、Apple公式SpeechAnalyzerとDeepgramの使い分け、50分の音源が10秒で文字起こしされる衝撃、Remotion製の予告編動画の作り方。失敗して捨てたハイライト抽出ツールが予告編のアイデアに繋がった話も必聴です。</p><p><br></p><p>自分でもポッドキャストをやってみたい人への実践的なヒントが詰まった回です。</p><p><br></p><p>- MayCast Studio (henteko): https://github.com/henteko/maycast-studio</p><p>- deepgram-cli (henteko): https://github.com/henteko/deepgram-cli</p><p>- Cloudflare: https://www.cloudflare.com/</p><p>- Cloudflare R2: https://developers.cloudflare.com/r2/</p><p>- Mediabunny: https://mediabunny.dev/</p><p>- Auphonic: https://auphonic.com/</p><p>- Deepgram: https://deepgram.com/</p><p>- Remotion: https://www.remotion.dev/</p><p>- FFmpeg: https://ffmpeg.org/</p><p>- Apple SpeechAnalyzer: https://developer.apple.com/documentation/speech/speechanalyzer</p><p>- Google Gemini API: https://ai.google.dev/</p><p>- Claude Code: https://claude.com/claude-code</p><p>- Logic Pro: https://www.apple.com/logic-pro/</p><p>- VLC media player: https://www.videolan.org/vlc/</p><p>- Pocket Casts: https://pocketcasts.com/</p><p><br></p><p>─────────────</p><p>YouTube: https://youtu.be/7WsDmAzB-r4</p><p>Web: https://yaoyorozu-oss.henteko07.com/</p><p>X: https://x.com/yaoyorozu_oss</p>",
+  "pubDate": "2026-07-07T15:00:00.000Z",
+  "duration": "00:50:31",
+  "durationSec": 3031,
+  "audioUrl": "https://anchor.fm/s/11212b19c/podcast/play/122487913/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-6-7%2F9cb25808-dba6-7d13-7fc7-222c1a1bc6c5.mp3",
+  "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/yaoyorozu-oss/episodes/10-MeetZoom-e3lohl9",
+    "apple": "https://podcasts.apple.com/us/podcast/10-%E3%81%AA%E3%81%9Cmeet%E3%82%84zoom%E3%81%A7%E9%8C%B2%E3%82%89%E3%81%AA%E3%81%84%E3%81%AE%E3%81%8B-%E3%83%9D%E3%83%83%E3%83%89%E3%82%AD%E3%83%A3%E3%82%B9%E3%83%88%E5%8F%8E%E9%8C%B2%E3%81%AE%E6%8A%80%E8%A1%93/id1896371641?i=1000775815072"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yaoyorozu-oss-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // episode/{guid}.html を /episode/{guid} で配信する
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

@@ -1,0 +1,21 @@
+---
+import Icon from "./Icon.astro";
+import { formatDate, formatDuration } from "../lib/format.ts";
+interface Props {
+  pubDate: string;
+  duration: string;
+}
+const { pubDate, duration } = Astro.props;
+---
+<div class="flex items-center gap-4 text-text-tertiary text-xs font-mono">
+  <span class="inline-flex items-center gap-1.5">
+    <Icon name="calendar" class="w-3.5 h-3.5" />
+    <time datetime={pubDate}>{formatDate(pubDate)}</time>
+  </span>
+  {duration && (
+    <span class="inline-flex items-center gap-1.5">
+      <Icon name="clock" class="w-3.5 h-3.5" />
+      {formatDuration(duration)}
+    </span>
+  )}
+</div>

@@ -1,0 +1,14 @@
+{
+  "guid": "efbf41ed-eb9b-4ce8-93fb-7293feae967c",
+  "number": 8,
+  "title": "#8 GETするだけなのに書き込みが走る？memcachedのLRUとCPUの話",
+  "description": "<p>キャッシュサーバmemcachedをGoで再実装したcatatsuy。</p><p><br></p><p>「マップに入れて返すだけでしょ」と思いきや、メモリを使い切る前にデータを捨てるeviction、最近使われていないデータを管理するLRU、そして素直なLRU実装では「GETがhitしてもリスト更新が走る」という落とし穴がありました。</p><p><br></p><p>read-heavyなキャッシュなのに、GETが書き込みに近い処理になる。この自作版ではLRUがボトルネックになり、コード上は1コアしか使わない実装になっていました。自作してみると、mapで返すだけでは終わらない、LRUとロックの難しさが見えてきます。</p><p><br></p><p>本家memcachedはHOT / WARM / COLD / TEMPのような世代分けを持ち、GETのたびに毎回LRU順位を真面目に更新するのではなく、active bit、async bump、LRU maintainerなどでリスト更新を分散・近似しています。LRUを真面目にやりすぎるとロックが増えるから、あえて真面目にやらない。その工夫があるからこそ、本家memcachedは複数CPUのある環境でもスケールしやすい。</p><p><br></p><p>hentekoと一緒に、プロトコルの単純さと内部実装の難しさのギャップを覗いていきます。</p><p><br></p><p>- utsuro: https://github.com/catatsuy/utsuro</p><p>- memcached: https://github.com/memcached/memcached</p><p>- memcached - a distributed memory object caching system https://memcached.org/blog/modern-lru/</p><p>- Redis: https://redis.io/</p><p>- OpenAI Codex: https://github.com/openai/codex</p><p>- Go: https://go.dev/</p><p><br></p><p>─────────────</p><p>YouTube: https://youtu.be/KzZSzbZF5ik</p><p>Web: https://yaoyorozu-oss.henteko07.com/</p><p>X: https://x.com/yaoyorozu_oss</p>",
+  "pubDate": "2026-06-23T15:00:00.000Z",
+  "duration": "00:35:13",
+  "durationSec": 2113,
+  "audioUrl": "https://anchor.fm/s/11212b19c/podcast/play/121806928/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-5-22%2Fe7a5aee4-5dab-bc76-3c54-9fa211f0b439.mp3",
+  "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/yaoyorozu-oss/episodes/8-GETmemcachedLRUCPU-e3l3okg",
+    "apple": "https://podcasts.apple.com/us/podcast/8-get%E3%81%99%E3%82%8B%E3%81%A0%E3%81%91%E3%81%AA%E3%81%AE%E3%81%AB%E6%9B%B8%E3%81%8D%E8%BE%BC%E3%81%BF%E3%81%8C%E8%B5%B0%E3%82%8B-memcached%E3%81%AElru%E3%81%A8cpu%E3%81%AE%E8%A9%B1/id1896371641?i=1000773901994"
+  }
+}

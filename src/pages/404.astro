@@ -1,0 +1,10 @@
+---
+import Base from "../layouts/Base.astro";
+import config from "../../site.config.json";
+---
+<Base title={`ページが見つかりませんでした | ${config.site.name}`}>
+  <div class="episode-card rounded-xl p-6 text-center fade-in-up">
+    <h1 class="text-text-secondary mb-4">ページが見つかりませんでした。</h1>
+    <a href="/" class="text-accent hover:underline">トップページに戻る</a>
+  </div>
+</Base>

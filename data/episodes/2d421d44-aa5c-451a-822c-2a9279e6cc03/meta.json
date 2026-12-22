@@ -1,0 +1,14 @@
+{
+  "guid": "2d421d44-aa5c-451a-822c-2a9279e6cc03",
+  "number": 5,
+  "title": "#5 systemdは「プロセス起動係」じゃない？何でもできる正体に迫る",
+  "description": "<p>Linuxを触っていれば必ずお世話になっているのに、意外と中身を知らないsystemd。</p><p><br></p><p>henteko の「OS起動時にプロセスを立ち上げる便利ツールでしょ?」という理解から話はスタートしますが、catatsuy が解き明かすその正体は想像のはるか上。依存関係の管理、死活監視、リソース制御、ソケットアクティベーション、cronより柔軟なタイマーまで——「何ができないのか」を探すレベルです。</p><p><br></p><p>Linuxサーバーを運用する人なら絶対に聞いてほしい一本です。</p><p><br></p><p>https://github.com/systemd/systemd</p>",
+  "pubDate": "2026-06-02T15:00:00.000Z",
+  "duration": "00:41:41",
+  "durationSec": 2501,
+  "audioUrl": "https://anchor.fm/s/11212b19c/podcast/play/120874836/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-5-2%2F59a9377d-0ba9-a5b0-e2b7-eb6db0d0f443.m4a",
+  "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/yaoyorozu-oss/episodes/5-systemd-e3k7ack",
+    "apple": "https://podcasts.apple.com/us/podcast/5-systemd%E3%81%AF-%E3%83%97%E3%83%AD%E3%82%BB%E3%82%B9%E8%B5%B7%E5%8B%95%E4%BF%82-%E3%81%98%E3%82%83%E3%81%AA%E3%81%84-%E4%BD%95%E3%81%A7%E3%82%82%E3%81%A7%E3%81%8D%E3%82%8B%E6%AD%A3%E4%BD%93%E3%81%AB%E8%BF%AB%E3%82%8B/id1896371641?i=1000770790486"
+  }
+}

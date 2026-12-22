@@ -1,0 +1,14 @@
+{
+  "guid": "4572f2b0-0e11-44e8-b34a-1084546d45cd",
+  "number": 1,
+  "title": "#1 GitHubで200スター集めた「Purl」の作り方",
+  "description": "<p>OSSを作って公開しても、誰にも届かずに埋もれていく──そんな経験はありませんか。</p><p><br></p><p>今回はcatatsuyが作ったGo製CLIツール「Purl」がGitHubで200超のスターを集めた裏側を聞きました。READMEに動画を貼った理由、英語圏に向けて発信する意味、そして「自分が一番のユーザーであること」が改善の芯を食う、というドッグフーディングの話まで。</p><p><br></p><p>ツールを作って広めたい人、自作OSSを育てている人にぜひ聞いてほしい回です。</p><p><br></p><p>https://github.com/catatsuy/purl</p>",
+  "pubDate": "2026-05-05T15:00:00.000Z",
+  "duration": "00:33:47",
+  "durationSec": 2027,
+  "audioUrl": "https://anchor.fm/s/11212b19c/podcast/play/119263180/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-1%2Fe0015922-2feb-aa54-7cfb-71d3cacae974.mp3",
+  "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/yaoyorozu-oss/episodes/1-GitHub200Purl-e3im4gc",
+    "apple": "https://podcasts.apple.com/us/podcast/1-github%E3%81%A7200%E3%82%B9%E3%82%BF%E3%83%BC%E9%9B%86%E3%82%81%E3%81%9F-purl-%E3%81%AE%E4%BD%9C%E3%82%8A%E6%96%B9/id1896371641?i=1000766539400"
+  }
+}

@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import EpisodeMetaLine from "../components/EpisodeMetaLine.astro";
+import PlatformButtons from "../components/PlatformButtons.astro";
+import config from "../../site.config.json";
+import { loadEpisodes, loadShow } from "../lib/data.ts";
+import { plainText, truncate } from "../lib/format.ts";
+
+const show = loadShow();
+const episodes = loadEpisodes();
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "PodcastSeries",
+  name: config.site.name,
+  description: config.site.description,
+  url: config.site.url,
+  image: show.imageUrl,
+  webFeed: config.feed.rss,
+  author: { "@type": "Organization", name: show.author },
+};
+---
+<Base heroIsH1 jsonLd={jsonLd}>
+  <div class="flex items-center gap-4 mb-8">
+    <h2 class="font-display text-2xl sm:text-3xl font-bold">Episodes</h2>
+    <div class="flex-1 h-px bg-border-subtle"></div>
+    <span class="font-mono text-xs text-text-tertiary">{episodes.length} eps</span>
+  </div>
+  <div class="flex flex-col gap-4">
+    {episodes.map((ep, i) => (
+      <article class="episode-card rounded-xl p-5 sm:p-6 fade-in-up" style={`animation-delay: ${Math.min(i * 0.08, 0.8)}s`}>
+        <div class="flex flex-col gap-3">
+          <h3 class="text-base sm:text-lg font-semibold leading-snug text-text-primary">
+            <a href={`/episode/${ep.guid}`} class="hover:text-accent transition-colors">{ep.title}</a>
+          </h3>
+          <EpisodeMetaLine pubDate={ep.pubDate} duration={ep.duration} />
+          <p class="text-sm text-text-secondary leading-relaxed">{truncate(plainText(ep.description), 120)}</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <PlatformButtons apple={ep.links.apple} spotify={ep.links.spotify} compact />
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>

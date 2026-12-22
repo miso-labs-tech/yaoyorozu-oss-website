@@ -1,0 +1,14 @@
+{
+  "guid": "083294d4-8294-4110-ab11-3e5b701d77ec",
+  "number": 29,
+  "title": "#29 OpenGFWで知るGreat Firewallの仕組み",
+  "description": "<p>OpenGFWは、中国のGreat Firewall（GFW）を模してLinux上で動かせる、Go製のオープンソースソフトウェアです。開発初期段階で、本物のGFWの機能の一部を再現したものです。DNSやTLS、QUICなどの通信を解析して、ブロックの挙動を手元で確かめられます。今回はcatatsuyが、OpenGFWを入り口に中国のネット検閲の仕組みを紹介します。</p><p><br></p><p>まず前提として、ICP制度を取り上げます。中国国内のサーバーでWebサイトを公開するには、ICP備案（届出）またはICP許可が必要です。そのうえで、代表的な手法の1つであるDNS汚染を扱います。GFWは暗号化されていないDNSの問い合わせに偽の応答を注入します。その偽応答にFacebookやDropbox、Twitterといった米国企業のIPアドレスが使われていることは、論文でも報告されています。</p><p><br></p><p>続いて、SNI遮断とIPアドレス遮断を取り上げます。SNI遮断は、TLSのClientHelloに含まれるSNIを見てドメイン単位で遮断する手法です。2024年4月からはHTTP/3（QUIC）のInitialパケットも復号してSNIを取り出し、送信元IP・宛先IP・宛先UDPポートの組み合わせを約3分間遮断していることが報告されています。</p><p><br></p><p>回避手法としては、QUICのconnection migrationを使うQUICstepを紹介します。ハンドシェイクのパケットだけを暗号化されたチャネル経由で送り、その後の通信を直接の経路に移す方式です。論文では、実際に運用されているQUICのSNI検閲を回避できたとしています。</p><p><br></p><p>さらに、ECHが普及した場合にTLS 1.3自体が遮断される可能性について、catatsuyの見立てを話します。実際にGFWは2020年に、ESNIを使うTLS接続を遮断しています。</p><p><br></p><p>後半では、検閲の動向を追うための検閲観測サイトとしてGFW ReportとOONIを紹介します。そこから、香港のデータセンターや海底ケーブルといった物理インフラと、世界情勢がインターネットにどう関わるかにも話が広がります。</p><p><br></p><p>DNSやTLS、HTTP/3の仕様が実際の検閲でどう使われ、どう回避されているのかを知りたい方におすすめの回です。</p><p><br></p><p>- OpenGFW（公式GitHub）: https://github.com/HyNetworks/OpenGFW</p><p>- QUICstep: Evaluating connection migration based QUIC censorship circumvention（GFW Report）: https://gfw.report/publications/pets26a/en/</p><p>- QUICのSNI検閲に関する論文（GFW Report, USENIX Security 25）: https://gfw.report/publications/usenixsecurity25/en/</p><p>- GFWによるESNI遮断（GFW Report）: https://gfw.report/blog/gfw_esni_blocking/en/</p><p>- GFWのDNS検閲に関する論文（Hoang et al., USENIX Security 21）: https://www.usenix.org/system/files/sec21-hoang.pdf</p><p>- DNS汚染で返された偽IPアドレスへの接続に関する論文（GFW Report, FOCI 25）: https://gfw.report/publications/foci25/en/</p><p>- GFW Report: https://gfw.report/en</p><p>- OONI: https://ooni.org/about/</p><p>- 中国のインターネット検閲とGreat Firewallの歴史（GIGAZINE）: https://gigazine.net/news/20250901-chinese-internet-censorship-great-firewall-history/</p><p>- Great Firewall（Wikipedia）: https://en.wikipedia.org/wiki/Great_Firewall</p><p>- ICP登録・ICPライセンスの解説（クララ）: https://consulting.clara.jp/service/business-consulting/icp/</p><p><br></p><p>─────────────</p><p>YouTube: https://youtu.be/sPdHwyD2QR4</p><p>Web: https://yaoyorozu-oss.henteko07.com/</p><p>X: https://x.com/yaoyorozu_oss</p>",
+  "pubDate": "2026-11-17T15:00:00.000Z",
+  "duration": "01:07:01",
+  "durationSec": 4021,
+  "audioUrl": "https://anchor.fm/s/11212b19c/podcast/play/129300007/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-12%2F57befd81-681b-2986-2dab-f49a12696065.mp3",
+  "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/yaoyorozu-oss/episodes/29-OpenGFWGreat-Firewall-e3s8e37",
+    "apple": "https://podcasts.apple.com/us/podcast/29-opengfw%E3%81%A7%E7%9F%A5%E3%82%8Bgreat-firewall%E3%81%AE%E4%BB%95%E7%B5%84%E3%81%BF/id1896371641?i=1000802498836"
+  }
+}

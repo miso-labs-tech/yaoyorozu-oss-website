@@ -1,0 +1,14 @@
+{
+  "guid": "2c592b21-a04f-46bd-92a0-d1377b880c4f",
+  "number": 18,
+  "title": "#18 AIがなければ成立しない？週1技術ポッドキャストの作り方",
+  "description": "<p>毎週1本、50分超えの技術ポッドキャストを趣味で出し続ける——それを可能にしているものは何なのか。</p><p><br></p><p>今回はいつものOSS紹介ではなく、「八百万のOSS」自体を題材に、17回続けてきた制作の裏側をhentekoとcatatsuyが分析する特別回です。テーマはChatGPTと壁打ちしながらアジェンダを生成し、GitHubのURLを渡して調査。さらにCodexにはソースコードを渡して深掘りしています。</p><p><br></p><p>収録は自作ツールで各自ローカル録音、編集はAIサービスで無音カットとレベリングをして約1時間、予告編動画も約20分で完成。さらにXの告知投稿は、月5,000円のVPS上のcronからCloudflare Workersへ移行して運用コストをゼロにしました。「AIが出る前だったら考えられなかった番組」と2人が言い切る理由がよくわかる構成です。10年前に同じ番組をやろうとしたらどうなっていたか、という思考実験も面白いポイント。</p><p><br></p><p>一方で、「ここだけは絶対にAIに任せない」と2人が口を揃える部分も語られます。AI時代に人間がジャッジすべきものは何か、その答えは本編で。</p><p><br></p><p>AIを活用した個人プロジェクトの続け方に興味がある人、これからポッドキャストを始めてみたい人に特におすすめの回です。</p><p><br></p><p>## 関連リンク</p><p>- OpenAI Codex（公式ドキュメント）: https://developers.openai.com/codex/</p><p>- Claude Code: https://claude.com/product/claude-code</p><p>- Cloudflare Workers: https://workers.cloudflare.com/</p><p>- fukabori.fm: https://fukabori.fm/</p><p>- Go Conference: https://gocon.jp/</p><p>- YAPC::Japan: https://yapcjapan.org/</p><p><br></p><p>─────────────</p><p>YouTube: https://youtu.be/A3e_qP_Vlko</p><p>Web: https://yaoyorozu-oss.henteko07.com/</p><p>X: https://x.com/yaoyorozu_oss</p>",
+  "pubDate": "2026-09-01T15:00:00.000Z",
+  "duration": "00:57:29",
+  "durationSec": 3449,
+  "audioUrl": "https://anchor.fm/s/11212b19c/podcast/play/125024115/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-8-1%2F430941052-44100-2-747e92b9c8d7a.mp3",
+  "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/yaoyorozu-oss/episodes/18-AI1-e3o5udj",
+    "apple": "https://podcasts.apple.com/us/podcast/18-ai%E3%81%8C%E3%81%AA%E3%81%91%E3%82%8C%E3%81%B0%E6%88%90%E7%AB%8B%E3%81%97%E3%81%AA%E3%81%84-%E9%80%B11%E6%8A%80%E8%A1%93%E3%83%9D%E3%83%83%E3%83%89%E3%82%AD%E3%83%A3%E3%82%B9%E3%83%88%E3%81%AE%E4%BD%9C%E3%82%8A%E6%96%B9/id1896371641?i=1000787208010"
+  }
+}

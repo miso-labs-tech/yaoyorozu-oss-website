@@ -1,0 +1,31 @@
+{
+  "name": "yaoyorozu-oss-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Podcast「八百万のOSS」公式サイト",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "sync": "tsx scripts/sync-rss.ts",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "check": "astro check && tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "astro": "^7.4.1",
+    "fast-xml-parser": "^5.12.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.2"
+  }
+}

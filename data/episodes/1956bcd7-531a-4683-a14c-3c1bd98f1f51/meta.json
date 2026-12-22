@@ -1,0 +1,14 @@
+{
+  "guid": "1956bcd7-531a-4683-a14c-3c1bd98f1f51",
+  "number": 20,
+  "title": "#20 Honoはなぜ速い？ルーター8個とファストパスの裏側 | yusukebe",
+  "description": "<p>Hono を使っていると「速いフレームワーク」だとなんとなく知っている人は多いはず。でもその速さは、どこから生まれているのでしょうか。今回は Hono の作者 yusukebe さんをゲストに迎え、henteko と catatsuy がベンチマークの裏側を根掘り葉掘り聞いていきます。</p><p><br /></p><p>Hono には過去のものも含めると 8 個ものルーターが存在し、その筆頭が usualoma さんの 2 回目のプルリクで入った RegExpRouter だったという話から、コアだけを徹底的に小さくしてアダプターやミドルウェアで機能を足すレイヤー設計、Express との Hello World 比較、ベンチマークを「マーケティング」として捉える視点まで。さらに Headers オブジェクトの生成コストを避ける「ファストパス」の考え方、Response.json を採用したのに戻すことになった理由、Bun・Node.js・Deno でベンチ結果がまるで違う現実、bombardier と Elysia 作者のベンチマークを指標にしている理由など、パフォーマンスにこだわる人ほど唸る話が続きます。</p><p><br /></p><p>聞きどころは、Cloudflare Workers 向けに作ったのに、なぜベンチマークの基準が Bun になったのかという意外な経緯。フレームワークの速さがどう作られるかを知りたいエンジニアにおすすめの回です。</p><p><br /></p><p>## 関連リンク</p><p><br /></p><p>- Hono: https://hono.dev/</p><p>- Hono（GitHub）: https://github.com/honojs/hono</p><p>- Hono ルーターの解説: https://hono.dev/docs/concepts/routers</p><p>- Hono ベンチマーク: https://hono.dev/docs/concepts/benchmarks</p><p>- Hono テストガイド（app.request）: https://hono.dev/docs/guides/testing</p><p>- Hono CLI: https://github.com/honojs/cli</p><p>- ax（yusukebe 作の AI 時代の curl）: https://github.com/yusukebe/ax</p><p>- usualoma（GitHub）: https://github.com/usualoma</p><p>- Cloudflare Workers: https://developers.cloudflare.com/workers/</p><p>- workerd: https://github.com/cloudflare/workerd</p><p>- Bun: https://bun.sh/</p><p>- Deno: https://deno.com/</p><p>- JSR: https://jsr.io/</p><p>- Hono on JSR: https://jsr.io/@hono/hono</p><p>- Node.js: https://nodejs.org/</p><p>- Fastly Compute: https://www.fastly.com/products/compute</p><p>- Express: https://expressjs.com/</p><p>- Koa: https://koajs.com/</p><p>- koa-compose: https://github.com/koajs/compose</p><p>- Elysia: https://elysiajs.com/</p><p>- Bun HTTP Framework Benchmark（Elysia 作者による）: https://github.com/SaltyAom/bun-http-framework-benchmark</p><p>- bombardier: https://github.com/codesenberg/bombardier</p><p>- autocannon: https://github.com/mcollina/autocannon</p><p><br /></p><p>─────────────</p><p>YouTube: https://youtu.be/wsxqCjicT4Q</p><p>Web: https://yaoyorozu-oss.henteko07.com/</p><p>X: https://x.com/yaoyorozu_oss</p>",
+  "pubDate": "2026-09-15T15:00:00.000Z",
+  "duration": "01:02:56",
+  "durationSec": 3776,
+  "audioUrl": "https://anchor.fm/s/11212b19c/podcast/play/125706115/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-8-14%2F6913a49f-1785-78f6-7f73-c30f6b25f957.mp3",
+  "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/yaoyorozu-oss/episodes/20-Hono8--yusukebe-e3oqoe3",
+    "apple": "https://podcasts.apple.com/us/podcast/20-hono%E3%81%AF%E3%81%AA%E3%81%9C%E9%80%9F%E3%81%84-%E3%83%AB%E3%83%BC%E3%82%BF%E3%83%BC8%E5%80%8B%E3%81%A8%E3%83%95%E3%82%A1%E3%82%B9%E3%83%88%E3%83%91%E3%82%B9%E3%81%AE%E8%A3%8F%E5%81%B4-yusukebe/id1896371641?i=1000789803345"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "guid": "b10418cd-e392-42f2-aece-a8cf9e24782b",
+  "number": 11,
+  "title": "#11 Let’s Encryptは無料より自動化がすごい！証明書運用の知られざる世界",
+  "description": "<p>無料でTLS証明書を発行できるLet&#39;s Encrypt。でも本当に画期的だったのは「無料」ではなく、ACMEプロトコルによる自動更新だった——そんな話から始まる今回は、証明書運用の知られざる世界をcatatsuyがたっぷり語ります。</p><p><br></p><p>前半は、ドメインの所有をどう証明するかという「ACMEチャレンジ」の話。定番のHTTP-01、catatsuyが愛用するDNS-01、TLS終端リバースプロキシや大規模ホスティング事業者向けのTLS-ALPN-01という3方式の使い分けから、Certbot・dehydrated・legoといったクライアントの乗り換え遍歴、Route 53と組み合わせたDNS-01運用のノウハウまでを深掘りします。中盤では、Cloudflare DNSがダッシュボードに表示されないCAAレコードを自動追加していたという話と、そこから始めたCTログ監視の話も飛び出します。</p><p><br></p><p>後半は、証明書の有効期限が45日に短縮される規定路線を見据えた「プロファイル」の解説から、有効期限わずか6日のshortlived証明書を自宅サーバーで実運用してみた体験談へ。レートリミットとの戦い、ARIによる更新タイミングの調整とレート制限回避、常にクリティカルになってしま監視アラート、通知があふれて機能しなくなるCTログ監視……最先端を走ると何が起きるのか、実際に運用したからこそ見えた学びが満載です。証明書を「ポチポチ手作業」で更新している人、これから自動化を考えるインフラエンジニアにこそ聞いてほしい回です。</p><p><br></p><p>- Let&#39;s Encrypt: https://letsencrypt.org/</p><p>- ACMEプロトコル (RFC 8555): https://datatracker.ietf.org/doc/html/rfc8555</p><p>- Let&#39;s Encrypt 証明書プロファイル: https://letsencrypt.org/docs/profiles/</p><p>- ARI — ACME Renewal Information (RFC 9773): https://datatracker.ietf.org/doc/html/rfc9773</p><p>- CAAレコード (RFC 8659): https://datatracker.ietf.org/doc/html/rfc8659</p><p>- Certbot: https://certbot.eff.org/</p><p>- dehydrated: https://github.com/dehydrated-io/dehydrated</p><p>- lego: https://go-acme.github.io/lego/</p><p>- Certificate Transparency: https://certificate.transparency.dev/</p><p>- Amazon Route 53: https://aws.amazon.com/route53/</p><p>- Cloudflare: https://www.cloudflare.com/</p><p>- nginx: https://nginx.org/</p><p>- New Relic: https://newrelic.com/</p><p><br></p><p>─────────────</p><p>YouTube: https://youtu.be/7FQ_5ukYkqw</p><p>Web: https://yaoyorozu-oss.henteko07.com/</p><p>X: https://x.com/yaoyorozu_oss</p>",
+  "pubDate": "2026-07-14T15:00:00.000Z",
+  "duration": "00:52:17",
+  "durationSec": 3137,
+  "audioUrl": "https://anchor.fm/s/11212b19c/podcast/play/122813639/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-6-14%2Fdd2e7e0e-1f0d-9fb9-d307-7bd7562d5355.mp3",
+  "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/yaoyorozu-oss/episodes/11-Lets-Encrypt-e3m2fo7",
+    "apple": "https://podcasts.apple.com/us/podcast/11-lets-encrypt%E3%81%AF%E7%84%A1%E6%96%99%E3%82%88%E3%82%8A%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%8C%E3%81%99%E3%81%94%E3%81%84-%E8%A8%BC%E6%98%8E%E6%9B%B8%E9%81%8B%E7%94%A8%E3%81%AE%E7%9F%A5%E3%82%89%E3%82%8C%E3%81%96%E3%82%8B%E4%B8%96%E7%95%8C/id1896371641?i=1000776773753"
+  }
+}

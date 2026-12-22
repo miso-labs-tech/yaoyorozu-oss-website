@@ -1,0 +1,33 @@
+---
+import config from "../../site.config.json";
+import Icon from "./Icon.astro";
+
+interface Props {
+  apple?: string;
+  spotify?: string;
+  /** 一覧のカードでは狭い画面でラベルを隠す */
+  compact?: boolean;
+  letter?: boolean;
+}
+const { apple, spotify, compact = false, letter = false } = Astro.props;
+const { platforms } = config;
+const labelClass = compact ? "hidden sm:inline" : undefined;
+---
+{platforms.apple.enabled && (
+  <a href={apple ?? platforms.apple.url} target="_blank" rel="noopener noreferrer" class="platform-btn platform-btn-apple" aria-label={platforms.apple.label}>
+    <Icon name="apple" />
+    <span class={labelClass}>{platforms.apple.label}</span>
+  </a>
+)}
+{platforms.spotify.enabled && (
+  <a href={spotify ?? platforms.spotify.url} target="_blank" rel="noopener noreferrer" class="platform-btn platform-btn-spotify" aria-label={platforms.spotify.label}>
+    <Icon name="spotify" />
+    <span class={labelClass}>{platforms.spotify.label}</span>
+  </a>
+)}
+{letter && config.letter.enabled && (
+  <a href={config.letter.url} target="_blank" rel="noopener noreferrer" class="platform-btn platform-btn-letter">
+    <Icon name="mail" />
+    <span>{config.letter.label}</span>
+  </a>
+)}

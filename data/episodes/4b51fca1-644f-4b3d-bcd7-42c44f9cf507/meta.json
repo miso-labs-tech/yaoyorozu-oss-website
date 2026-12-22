@@ -1,0 +1,14 @@
+{
+  "guid": "4b51fca1-644f-4b3d-bcd7-42c44f9cf507",
+  "number": 27,
+  "title": "#27 緊急！ISUCON2026優勝者に聞く、完全自律AIエージェントの作り方と今後のOSS | kawasy",
+  "description": "<p>今回は、AIエージェントを完全自律で動かしてISUCON2026で優勝したkawasyさんをゲストに迎えたゲスト回です。fukabori.fmで語られた大会の全体像を踏まえて、準備の過程での判断と、その背景にある考え方を伺いました。</p><p><br></p><p>kawasyさんは当初から「人間が介入せず、8時間止まらずに最後まで自律的に動くこと」を目標に準備していました。AlphaEvolveのような進化的探索や独自コーディングエージェントも構想にありましたが、評価実験の結果、最終的にはClaude Codeをベースに、その上のユーザーハーネスだけを作る形に落ち着いています。</p><p><br></p><p>準備の途中では、デプロイとベンチマークに合わせて全ホストのメトリクスを自動で取るツール群を作り込んでいました。しかし、何も用意しない構成のほうがスコアが高いケースがあり、エージェントがその場で必要な情報を取るアドホックな計測スクリプトを書いていたことに気づきます。9月末にハーネスを一度捨て、終盤のばらつきを減らす知識だけを慎重に足していったそうです。</p><p><br></p><p>当日はSlackへの通知ツールやRemote Controlを用意しつつも、人間からの入力も通知も0回。競技開始から1時間22分で50万点に到達しました。後半では、汎用ツールやOSSはエージェント時代にどう使われるのか、長期的なプロダクト開発との違い、そして評価環境の整備やエージェント構成の判断など、人間に残る仕事について話しています。</p><p><br></p><p>AIエージェントにどこまで任せ、人間が何を担うのかを、ISUCONという評価基準が明確な舞台での実験から掘り下げた回です。</p><p><br></p><p>## 関連リンク</p><p><br></p><p>- fukabori.fm 142. ISUCON2026で優勝する方法 w/ kawasy: https://fukabori.fm/episode/142</p><p>- ISUCON2026 で優勝しました（当日編）: https://zenn.dev/luvtechno/articles/isucon2026-competition-day</p><p>- ISUCON2026 受賞チームと全チームのスコア: https://isucon.net/archives/60126600.html</p><p>- herdr: https://github.com/herdrdev/herdr</p><p>- kawasy（X）: https://x.com/kawasy</p><p><br></p><p>─────────────</p><p>YouTube: https://youtu.be/TeqlzPxliAI</p><p>Web: https://yaoyorozu-oss.henteko07.com/</p><p>X: https://x.com/yaoyorozu_oss</p>",
+  "pubDate": "2026-11-05T04:30:45.000Z",
+  "duration": "01:02:37",
+  "durationSec": 3757,
+  "audioUrl": "https://anchor.fm/s/11212b19c/podcast/play/128820312/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-5%2Fa8538d6b-7a0b-ce77-e298-4e92f83b54df.mp3",
+  "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/yaoyorozu-oss/episodes/27-ISUCON2026AIOSS--kawasy-e3rppko",
+    "apple": "https://podcasts.apple.com/us/podcast/27-%E7%B7%8A%E6%80%A5-isucon2026%E5%84%AA%E5%8B%9D%E8%80%85%E3%81%AB%E8%81%9E%E3%81%8F-%E5%AE%8C%E5%85%A8%E8%87%AA%E5%BE%8Bai%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%81%AE%E4%BD%9C%E3%82%8A%E6%96%B9%E3%81%A8%E4%BB%8A%E5%BE%8C%E3%81%AEoss-kawasy/id1896371641?i=1000799959373"
+  }
+}

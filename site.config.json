@@ -1,0 +1,46 @@
+{
+  "site": {
+    "lang": "ja",
+    "name": "八百万のOSS",
+    "tagline": "Podcast",
+    "description": "毎回1つまたは複数のOSSを取り上げて、それについてエンジニアであるcatatsuyとへんてこで技術的なところも深掘りながら話をしていく番組です。",
+    "url": "https://yaoyorozu-oss.henteko07.com",
+    "ogImage": "https://yaoyorozu-oss.henteko07.com/ogp.png",
+    "favicon": "/favicon.png",
+    "favicon32": "/favicon-32.png"
+  },
+  "feed": {
+    "rss": "https://anchor.fm/s/11212b19c/podcast/rss",
+    "appleId": "1896371641"
+  },
+  "repository": "https://github.com/miso-labs-tech/yaoyorozu-oss-website",
+  "platforms": {
+    "apple": {
+      "enabled": true,
+      "label": "Apple Podcasts",
+      "url": "https://podcasts.apple.com/podcast/id1896371641"
+    },
+    "spotify": {
+      "enabled": true,
+      "label": "Spotify",
+      "url": "https://open.spotify.com/show/1o26JPMx6QAHAWZ1lfIGRP"
+    },
+    "rss": {
+      "enabled": true,
+      "label": "RSS",
+      "url": "https://anchor.fm/s/11212b19c/podcast/rss"
+    }
+  },
+  "social": [
+    {
+      "label": "X",
+      "url": "https://x.com/yaoyorozu_oss",
+      "icon": "x"
+    }
+  ],
+  "letter": {
+    "enabled": true,
+    "label": "お便り",
+    "url": "https://forms.gle/m4YXfXtCGb9z2miGA"
+  }
+}

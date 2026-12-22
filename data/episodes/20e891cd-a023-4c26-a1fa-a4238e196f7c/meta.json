@@ -1,0 +1,14 @@
+{
+  "guid": "20e891cd-a023-4c26-a1fa-a4238e196f7c",
+  "number": 16,
+  "title": "#16 CIに潜む「宝探し」を止めろ！cicd-sensorで挑むサプライチェーン攻撃検知の最前線 | rung",
+  "description": "<p>「たまたまCIを止めていたから助かった」──そんな偶然に頼ったサプライチェーン攻撃対策、そろそろ卒業しませんか？今回はゲストにcicd-sensor作者のrungさんを迎え、CI/CDジョブの中身を監視して攻撃を検知するというアプローチを深掘りします。</p><p><br></p><p>前半はcicd-sensorの概要から。GitHub ActionsやGitLab CI/CDのジョブ上でeBPFを使ってプロセス・ネットワーク・ファイルアクセスを監視し、SSHキーやクラウドのアクセスキーを狙う「宝探し」型の攻撃を検知する仕組みを解説します。検知結果の表示やジョブの強制失敗に加え、実行時の挙動をログやattestationとして残して後から調査することもできます。後半は実装の深掘りで、cgroupによるジョブへのイベント仕分け、式言語CELで書かれた検知ルールとベースラインルールの設計思想、HTTPSで暗号化される前の情報をOpenSSLのuprobeで取得する、開発中のHTTPリクエスト監視機能の設計など、かなりディープな内容に。GitHubが攻撃データのアップロード先として悪用されると、`github.com`というドメイン名だけでは正常な通信と区別できない、という検知の難しさの話は必聴です。</p><p><br></p><p>CIを回しているエンジニアなら他人事ではない一本。正式リリース前のいま、ぜひチェックしてみてください。</p><p><br></p><p>## 関連リンク</p><p><br></p><p>- cicd-sensor（公式サイト）: https://cicd-sensor.github.io/</p><p>- cicd-sensor（GitHubリポジトリ）: https://github.com/cicd-sensor/cicd-sensor</p><p>- cicd-sensorのattestation predicate: https://cicd-sensor.github.io/user-guide/attestation-predicate.html</p><p>- HTTPリクエスト監視機能の設計: https://github.com/cicd-sensor/cicd-sensor/issues/136</p><p>- GitHub Actions: https://github.com/features/actions</p><p>- GitLab CI/CD: https://docs.gitlab.com/ci/</p><p>- eBPF: https://ebpf.io/</p><p>- CEL (Common Expression Language): https://cel.dev/</p><p>- Open Policy Agent (Rego): https://www.openpolicyagent.org/</p><p>- Expr: https://github.com/expr-lang/expr</p><p>- Falco: https://falco.org/</p><p>- Tetragon: https://tetragon.io/</p><p>- cilium/ebpf: https://github.com/cilium/ebpf</p><p>- cgroups: https://man7.org/linux/man-pages/man7/cgroups.7.html</p><p>- Renovate: https://docs.renovatebot.com/</p><p>- GMO Flatt Security: https://flatt.tech/</p><p><br></p><p>─────────────</p><p>YouTube: https://youtu.be/DK1-qUmI_pA</p><p>Web: https://yaoyorozu-oss.henteko07.com/</p><p>X: https://x.com/yaoyorozu_oss</p>",
+  "pubDate": "2026-08-18T15:00:00.000Z",
+  "duration": "00:56:16",
+  "durationSec": 3376,
+  "audioUrl": "https://anchor.fm/s/11212b19c/podcast/play/124317590/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-17%2F5af0930d-db49-eb55-797d-f2c324b9fe1c.mp3",
+  "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/yaoyorozu-oss/episodes/16-CIcicd-sensor--rung-e3ngcem",
+    "apple": "https://podcasts.apple.com/us/podcast/16-ci%E3%81%AB%E6%BD%9C%E3%82%80-%E5%AE%9D%E6%8E%A2%E3%81%97-%E3%82%92%E6%AD%A2%E3%82%81%E3%82%8D-cicd-sensor%E3%81%A7%E6%8C%91%E3%82%80%E3%82%B5%E3%83%97%E3%83%A9%E3%82%A4%E3%83%81%E3%82%A7%E3%83%BC%E3%83%B3%E6%94%BB%E6%92%83%E6%A4%9C%E7%9F%A5%E3%81%AE%E6%9C%80%E5%89%8D%E7%B7%9A-rung/id1896371641?i=1000784125947"
+  }
+}

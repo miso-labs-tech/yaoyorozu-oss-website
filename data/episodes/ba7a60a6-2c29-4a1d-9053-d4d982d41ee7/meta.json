@@ -1,0 +1,14 @@
+{
+  "guid": "ba7a60a6-2c29-4a1d-9053-d4d982d41ee7",
+  "number": 17,
+  "title": "#17 PHPを書いていたはずが、ずっとCを読んでいた",
+  "description": "<p>ドキュメントを読んでも納得できないとき、あなたはどこまで潜りますか？　今回はリスナーのポヨヨンさんから届いた「PHP が C 言語のラッパーであるという話を詳しく知りたい」というお便りに、catatsuy が自身の経験を総動員して答えるお便り回です。</p><p><br></p><p>`fopen()`のモード文字がPHPのstream実装で`open()`へ渡すフラグに変換され、OSへ処理が委ねられる仕組みをCのソースコードで確かめるところから始まります。さらに、Webアプリケーションの根幹なのにCで実装されていて読み解くのが難しいPHPのセッションやRedis拡張にも触れながら、「マルチプロセスではメモリを共有できないはずなのに」を飛び越えてくるAPCuと共有メモリセグメントの正体へ。ISUCON本のわずか数行を書くために、APCuのC実装を数時間かけて読んだ経験も振り返ります。</p><p><br></p><p>後半では、PHP 5.6から7への移行期にmemcache拡張からmemcached拡張へ乗り換えたところ、同じmemcachedサーバーに保存した値を正しく読めなくなった実運用トラブルを紹介します。memcachedのflagsはサーバーが解釈しないクライアント向けの領域であり、二つの拡張がそれぞれ異なる型情報や圧縮情報を記録していました。どちらも仕様に沿って実装されているのに、ライブラリを交換すると互換性問題が表面化する。その原因を突き止めるため、またCのコードへ潜っていきます。</p><p><br></p><p>最後は、AIを使ったコードリーディングと、普段使うライブラリの実装まで同じ言語のまま降りやすいGoとの違いにも話が広がります。</p><p><br></p><p>言語の内部実装に興味がある人にぜひ聞いてほしい回です。</p><p><br></p><p>## 関連リンク</p><p><br></p><p>- PHP: https://www.php.net/</p><p>- PHPの通常ファイル用stream実装（plain_wrapper.c）: https://github.com/php/php-src/blob/271f689482c8efdaa8b2b5ac11e8172c25335bdd/main/streams/plain_wrapper.c</p><p>- PHPのセッション実装（ext/session）: https://github.com/php/php-src/tree/271f689482c8efdaa8b2b5ac11e8172c25335bdd/ext/session</p><p>- APCu: https://pecl.php.net/package/APCu</p><p>- APCu（GitHubリポジトリ）: https://github.com/krakjoe/apcu</p><p>- memcached: https://memcached.org/</p><p>- memcached protocol: https://github.com/memcached/memcached/blob/master/doc/protocol.txt</p><p>- PECL memcache: https://pecl.php.net/package/memcache</p><p>- php-memcached（PHP の memcached 拡張）: https://github.com/php-memcached-dev/php-memcached</p><p>- phpredis（PHPのRedis拡張）: https://github.com/phpredis/phpredis</p><p>- Redis: https://redis.io/</p><p>- gomemcache（bradfitz 作の Go 用 memcached クライアント）: https://github.com/bradfitz/gomemcache</p><p>- gorilla/sessions（Go のセッションライブラリ）: https://github.com/gorilla/sessions</p><p>- Go: https://go.dev/</p><p>- 達人が教えるWebパフォーマンスチューニング（ISUCON本）: https://gihyo.jp/book/2022/978-4-297-12846-3</p><p><br></p><p>─────────────</p><p>YouTube: https://youtu.be/3BVO99h3Iqo</p><p>Web: https://yaoyorozu-oss.henteko07.com/</p><p>X: https://x.com/yaoyorozu_oss</p>",
+  "pubDate": "2026-08-25T15:00:00.000Z",
+  "duration": "00:56:43",
+  "durationSec": 3403,
+  "audioUrl": "https://anchor.fm/s/11212b19c/podcast/play/124644051/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-24%2Ff626d2c7-ebd7-b11a-e6e7-55f43df332e2.mp3",
+  "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/yaoyorozu-oss/episodes/17-PHPC-e3nqb8j",
+    "apple": "https://podcasts.apple.com/us/podcast/17-php%E3%82%92%E6%9B%B8%E3%81%84%E3%81%A6%E3%81%84%E3%81%9F%E3%81%AF%E3%81%9A%E3%81%8C-%E3%81%9A%E3%81%A3%E3%81%A8c%E3%82%92%E8%AA%AD%E3%82%93%E3%81%A7%E3%81%84%E3%81%9F/id1896371641?i=1000785791993"
+  }
+}

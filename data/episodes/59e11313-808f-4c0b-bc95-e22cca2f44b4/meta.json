@@ -1,0 +1,14 @@
+{
+  "guid": "59e11313-808f-4c0b-bc95-e22cca2f44b4",
+  "number": 13,
+  "title": "#13 memcachedはシンプルなまま —— Netflix EVCacheの「賢いクライアント」設計",
+  "description": "<p>memcachedはシンプルで高速です。一方で、複数の場所にデータを複製したり、障害が起きたときの読み書きを切り替えたりするところまでは面倒を見ません。では、大規模なサービスでは、たくさんのmemcached serverをどう扱えばよいのでしょうか。今回はNetflixが公開しているOSS「EVCache」を読みながら考えます。</p><p><br></p><p>EVCacheはmemcached serverそのものを複雑にするのではなく、アプリケーション側のsmart clientが状況を判断します。writeは複数のAvailability ZoneにあるServerGroupへ送り、readは近くのServerGroupを優先。近くのcacheに問題があれば、別のzoneへ切り替えます。すべてのwriteが終わるまで必ず待つのではなく、一部の失敗や古い値を許容するのも、消えても作り直せるcacheならではの割り切りです。</p><p><br></p><p>serverを増減したとき、保存先の変化をどう小さくするのか。アクセスが一つのkeyに集中したらどうするのか。空のcache clusterをいきなりread対象にすると何が起きるのか。こうしたcacheの一般的な問題から出発し、consistent hashing、client-side in-memory cache、先にwriteだけを流して温めるwrite-only ServerGroupといったEVCacheの実装につなげていきます。</p><p><br></p><p>EVCacheのコードを手がかりに、Netflixが大規模なcacheをどう支えているのかを読み解きます。cacheをserverだけでなく、client、deploy、障害時の切り替え、監視まで含めて考える視点を学ぶ回です。</p><p><br></p><p>- Netflix EVCache: https://github.com/Netflix/EVCache</p><p>- memcached: https://memcached.org/</p><p>- pecl memcached: https://pecl.php.net/package/memcached</p><p>- 達人が教えるWebパフォーマンスチューニング（ISUCON本）: https://gihyo.jp/book/2022/978-4-297-12846-3</p><p><br></p><p>─────────────</p><p>YouTube: https://youtu.be/8_zwaJgqN5Y</p><p>Web: https://yaoyorozu-oss.henteko07.com/</p><p>X: https://x.com/yaoyorozu_oss</p>",
+  "pubDate": "2026-07-28T15:00:00.000Z",
+  "duration": "00:44:28",
+  "durationSec": 2668,
+  "audioUrl": "https://anchor.fm/s/11212b19c/podcast/play/123413078/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-6-28%2F5fbb92d0-2f04-d3f1-a417-dc8e785c40e2.mp3",
+  "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/yaoyorozu-oss/episodes/13-memcached--Netflix-EVCache-e3mkp4m",
+    "apple": "https://podcasts.apple.com/us/podcast/13-memcached%E3%81%AF%E3%82%B7%E3%83%B3%E3%83%97%E3%83%AB%E3%81%AA%E3%81%BE%E3%81%BE-netflix-evcache%E3%81%AE-%E8%B3%A2%E3%81%84%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88-%E8%A8%AD%E8%A8%88/id1896371641?i=1000778723970"
+  }
+}

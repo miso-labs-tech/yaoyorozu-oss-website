@@ -1,0 +1,179 @@
+---
+import "../styles/global.css";
+import config from "../../site.config.json";
+import Icon from "../components/Icon.astro";
+import PlatformButtons from "../components/PlatformButtons.astro";
+import { loadEpisodes, loadShow } from "../lib/data.ts";
+import { formatRichText } from "../lib/format.ts";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogType?: "website" | "article";
+  /** <script type="application/ld+json"> に入れる構造化データ */
+  jsonLd?: Record<string, unknown>;
+  /** トップページでは番組名を h1 にする。各回のページではエピソード名が h1 */
+  heroIsH1?: boolean;
+}
+
+const show = loadShow();
+const episodeCount = loadEpisodes().length;
+const { site, platforms, social, letter } = config;
+const {
+  title = site.name,
+  description = site.description,
+  ogImage = site.ogImage,
+  ogType = "website",
+  jsonLd,
+  heroIsH1 = false,
+} = Astro.props;
+const HeroTitle = heroIsH1 ? "h1" : "p";
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+const year = new Date().getFullYear();
+const fontsHref =
+  "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap";
+---
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={platforms.rss.url} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={ogType} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="icon" type="image/png" sizes="32x32" href={site.favicon32} />
+    <link rel="apple-touch-icon" sizes="180x180" href={site.favicon} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={fontsHref} rel="stylesheet" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body class="min-h-screen">
+    <header class="relative overflow-hidden">
+      <div class="dot-grid absolute inset-0 opacity-40"></div>
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-accent/[0.04] blur-[120px]"></div>
+      <div class="relative max-w-4xl mx-auto px-5 pt-16 pb-12 sm:pt-24 sm:pb-16">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-8 sm:gap-10">
+          <div class="flex-shrink-0 fade-in">
+            <a href="/">
+              <img
+                src={show.imageUrl}
+                alt={show.title}
+                width="200"
+                height="200"
+                class="hero-artwork w-40 h-40 sm:w-48 sm:h-48 rounded-2xl object-cover"
+              />
+            </a>
+          </div>
+          <div class="flex flex-col items-center sm:items-start text-center sm:text-left gap-4 fade-in-up" style="animation-delay: 0.15s">
+            <div>
+              <p class="font-mono text-xs text-accent tracking-widest uppercase mb-2">{site.tagline}</p>
+              <HeroTitle class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
+                <a href="/" class="hover:opacity-80 transition-opacity">{site.name}</a>
+              </HeroTitle>
+            </div>
+            <div class="rich-text text-text-secondary text-sm sm:text-base leading-relaxed max-w-lg" set:html={formatRichText(show.description)} />
+            <p class="text-text-tertiary text-xs font-mono">by {show.author} · {episodeCount} episodes</p>
+            <div class="flex flex-wrap justify-center sm:justify-start gap-3 pt-2">
+              <PlatformButtons />
+              {platforms.rss.enabled && (
+                <a
+                  href={platforms.rss.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="platform-btn platform-btn-rss"
+                  data-rss-copy
+                  aria-label={platforms.rss.label}
+                  title={platforms.rss.url}
+                >
+                  <Icon name="rss" />
+                  <span class="platform-btn-label">{platforms.rss.label}</span>
+                </a>
+              )}
+              {letter.enabled && (
+                <a href={letter.url} target="_blank" rel="noopener noreferrer" class="platform-btn platform-btn-letter" aria-label={letter.label}>
+                  <Icon name="mail" />
+                  <span>{letter.label}</span>
+                </a>
+              )}
+            </div>
+            <div class="flex justify-center sm:justify-start gap-3">
+              {social.map((s) => (
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-border-subtle text-text-secondary hover:text-text-primary hover:border-border-accent transition-colors"
+                  aria-label={s.label}
+                >
+                  <Icon name={s.icon as "x"} class="w-4 h-4" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="glow-line"></div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-5 py-12 sm:py-16">
+      <slot />
+    </main>
+
+    <footer class="border-t border-border-subtle">
+      <div class="max-w-4xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-text-tertiary text-xs font-mono">
+        <p>&copy; {year} {site.name}</p>
+        <div class="flex gap-4 items-center">
+          {platforms.apple.enabled && (
+            <a href={platforms.apple.url} target="_blank" rel="noopener noreferrer" class="hover:text-text-secondary transition-colors">{platforms.apple.label}</a>
+          )}
+          {platforms.spotify.enabled && (
+            <a href={platforms.spotify.url} target="_blank" rel="noopener noreferrer" class="hover:text-text-secondary transition-colors">{platforms.spotify.label}</a>
+          )}
+          <span class="text-border-subtle">|</span>
+          {social.map((s) => (
+            <a href={s.url} target="_blank" rel="noopener noreferrer" class="hover:text-text-secondary transition-colors">{s.label}</a>
+          ))}
+          <a href={config.repository} target="_blank" rel="noopener noreferrer" class="hover:text-text-secondary transition-colors">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // RSS ボタンは URL をクリップボードにコピーする
+      document.addEventListener("click", async (e) => {
+        const btn = (e.target as Element | null)?.closest<HTMLAnchorElement>("[data-rss-copy]");
+        if (!btn) return;
+        e.preventDefault();
+        const label = btn.querySelector(".platform-btn-label");
+        if (!label || btn.dataset.copying === "1") return;
+        const original = label.textContent;
+        btn.dataset.copying = "1";
+        try {
+          await navigator.clipboard.writeText(btn.href);
+          label.textContent = "Copied!";
+          btn.classList.add("is-copied");
+        } catch {
+          label.textContent = "Copy failed";
+        }
+        setTimeout(() => {
+          label.textContent = original;
+          btn.classList.remove("is-copied");
+          delete btn.dataset.copying;
+        }, 1500);
+      });
+    </script>
+  </body>
+</html>

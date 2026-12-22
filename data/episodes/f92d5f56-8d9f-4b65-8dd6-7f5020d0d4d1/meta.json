@@ -1,0 +1,14 @@
+{
+  "guid": "f92d5f56-8d9f-4b65-8dd6-7f5020d0d4d1",
+  "number": 7,
+  "title": "#7 nginxを使わない理由がない？Webアプリを楽にするリバースプロキシの基本",
+  "description": "<p>nginxは「速いWebサーバー」というより、Webアプリケーションの前段でクライアントとの通信を受け持つ定番OSSです。</p><p><br></p><p>遅いクライアント、大量接続、静的ファイル配信、gzip圧縮、バッファリング、キャッシュをnginxに任せることで、アプリケーションサーバーは本来の処理に集中できます。</p><p><br></p><p>今回は、C10K問題、イベント駆動、ノンブロッキングI/Oといったnginxの基本的な考え方から、静的ファイル配信、gzip、upstream keepalive、古いコピペ設定が変わりつつある話までを取り上げました。</p><p><br></p><p>「とりあえずnginxを置く」と言われがちな理由を、設定例の暗記ではなく、Webアプリケーションを楽にするための役割分担として整理していきます。</p><p><br></p><p>EnvoyやPingoraとの違い、Cloudflareで使われてきた実績、そして「全部入り」はUnix哲学に反するのか、という話も取り上げています。</p><p><br></p><p>nginxをなんとなく使っている人にも、設定の意味を改めて整理したい人にも楽しめる回です。</p><p><br></p><p>- nginx: https://nginx.org/</p><p>- freenginx: https://freenginx.org/</p><p>- NGINX Plus（エンタープライズ版）: https://www.f5.com/products/nginx/nginx-plus</p><p>- Envoy: https://www.envoyproxy.io/</p><p>- Pingora（Cloudflareのプロキシ実装）: https://github.com/cloudflare/pingora</p><p>- H2O（Fastlyで使われるHTTPサーバー）: https://github.com/h2o/h2o</p><p>- PHP: https://www.php.net/</p><p>- Node.js: https://nodejs.org/</p><p>- AWS ALB（Application Load Balancer）: https://aws.amazon.com/elasticloadbalancing/application-load-balancer/</p><p>- Cloudflare: https://www.cloudflare.com/</p><p>- Fastly: https://www.fastly.com/</p><p>- Mercurial: https://www.mercurial-scm.org/</p><p>- OpenSSL: https://www.openssl.org/</p><p>- Redis: https://redis.io/</p><p>- Go: https://go.dev/</p><p>- epoll（Linux man page）: https://man7.org/linux/man-pages/man7/epoll.7.html</p><p><br></p><p>─────────────</p><p>YouTube: https://youtu.be/e8lkL79n9KU</p><p>Web: https://yaoyorozu-oss.henteko07.com/</p><p>X: https://x.com/yaoyorozu_oss</p>",
+  "pubDate": "2026-06-16T15:00:00.000Z",
+  "duration": "00:46:49",
+  "durationSec": 2809,
+  "audioUrl": "https://anchor.fm/s/11212b19c/podcast/play/121541345/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-5-16%2F66e5fe20-9b88-1571-0f84-01aaabcb04ad.mp3",
+  "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/yaoyorozu-oss/episodes/7-nginxWeb-e3krl91",
+    "apple": "https://podcasts.apple.com/us/podcast/7-nginx%E3%82%92%E4%BD%BF%E3%82%8F%E3%81%AA%E3%81%84%E7%90%86%E7%94%B1%E3%81%8C%E3%81%AA%E3%81%84-web%E3%82%A2%E3%83%97%E3%83%AA%E3%82%92%E6%A5%BD%E3%81%AB%E3%81%99%E3%82%8B%E3%83%AA%E3%83%90%E3%83%BC%E3%82%B9%E3%83%97%E3%83%AD%E3%82%AD%E3%82%B7%E3%81%AE%E5%9F%BA%E6%9C%AC/id1896371641?i=1000772981953"
+  }
+}

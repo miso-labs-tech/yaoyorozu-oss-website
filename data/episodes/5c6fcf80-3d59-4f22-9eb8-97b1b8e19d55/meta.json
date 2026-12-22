@@ -1,0 +1,14 @@
+{
+  "guid": "5c6fcf80-3d59-4f22-9eb8-97b1b8e19d55",
+  "number": 12,
+  "title": "#12 全部やらないデプロイツール — ecspresso/lambrollが引いた\"分界点\" | fujiwara",
+  "description": "<p>「デプロイって、実はAPIを3回くらい叩けばできるんですよ」——ECS用デプロイツール「ecspresso」とLambda用の「lambroll」を作ったfujiwaraさんをゲストに迎え、自作デプロイツール10年の進化を深掘りするゲスト回です。</p><p><br></p><p>SAMやServerless Frameworkを選ばずCloudFormationを経由しない道を選んだ理由から始まり、最初は300行だったツールが1万行に育つまでに足されてきた機能の話が続きます。</p><p><br></p><p>デプロイ前にイメージやサブネットの存在を検証するverify、マネコンでの手動変更による先祖返りを防ぐdiff、プルリクから生まれたrun task対応、Terraformのtfstateを名前解決に使うtfstate-lookup。Jsonnetとテンプレート記法が衝突した「食い合わせ問題」や、ECS側にネイティブロールバックが入って追従に苦労した話など、APIを直接叩くツールならではの苦労も赤裸々です。</p><p><br></p><p>終盤はREADMEを丸ごとバイナリに埋め込むAI対応と、ecspressoインスパイアなツールが独立に複数生まれている最近の面白い現象へ。</p><p><br></p><p>デプロイツールを自作したい人、OSSのメンテナンスのリアルを知りたい人におすすめの回です。</p><p><br></p><p>- ecspresso: https://github.com/kayac/ecspresso</p><p>- lambroll: https://github.com/fujiwara/lambroll</p><p>- tfstate-lookup: https://github.com/fujiwara/tfstate-lookup</p><p>- Amazon ECS: https://aws.amazon.com/ecs/</p><p>- AWS Lambda: https://aws.amazon.com/lambda/</p><p>- Terraform: https://www.terraform.io/</p><p>- AWS CDK: https://aws.amazon.com/cdk/</p><p>- AWS SAM: https://aws.amazon.com/serverless/sam/</p><p>- Serverless Framework: https://www.serverless.com/</p><p>- apex: https://github.com/apex/apex</p><p>- Jsonnet: https://jsonnet.org/</p><p>- go-jsonnet: https://github.com/google/go-jsonnet</p><p>- skillsmith: https://github.com/Songmu/skillsmith</p><p><br></p><p>─────────────</p><p>YouTube: https://youtu.be/P2gl8GSH-Ec</p><p>Web: https://yaoyorozu-oss.henteko07.com/</p><p>X: https://x.com/yaoyorozu_oss</p>",
+  "pubDate": "2026-07-21T15:00:00.000Z",
+  "duration": "00:51:57",
+  "durationSec": 3117,
+  "audioUrl": "https://anchor.fm/s/11212b19c/podcast/play/123103801/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-6-21%2F363ebf64-a626-5068-075d-30bb875ebbc2.mp3",
+  "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/yaoyorozu-oss/episodes/12---ecspressolambroll--fujiwara-e3mbb3p",
+    "apple": "https://podcasts.apple.com/us/podcast/12-%E5%85%A8%E9%83%A8%E3%82%84%E3%82%89%E3%81%AA%E3%81%84%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E3%83%84%E3%83%BC%E3%83%AB-ecspresso-lambroll%E3%81%8C%E5%BC%95%E3%81%84%E3%81%9F-%E5%88%86%E7%95%8C%E7%82%B9-fujiwara/id1896371641?i=1000777735454"
+  }
+}
