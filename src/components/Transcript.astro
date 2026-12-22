@@ -40,7 +40,7 @@ const rest = transcript.segments.length - PREVIEW;
 
   {rest > 0 && (
     <button id="transcript-more" type="button" class="self-start platform-btn platform-btn-apple">
-      続きを読む（残り {rest} 段落）
+      全文を表示（残り {rest} 段落）
     </button>
   )}
 
@@ -62,7 +62,8 @@ const rest = transcript.segments.length - PREVIEW;
     background: linear-gradient(transparent, var(--color-surface-raised));
     pointer-events: none;
   }
-  /* 検索中は高さを決めた枠の中でスクロールさせ、ページの長さを変えない */
+  /* 全文表示・検索中は、高さを決めた枠の中でスクロールさせ、ページの長さを変えない */
+  #transcript.is-expanded #transcript-body,
   #transcript.is-searching #transcript-body {
     height: min(60vh, 32rem);
     overflow-y: auto;
