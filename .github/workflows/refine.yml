@@ -1,0 +1,83 @@
+name: Refine transcripts
+
+# 既にある文字起こしを Gemini で整形する（手動実行）。
+# commit を外すと、結果をコミットせずに成果物（artifact）として保存する（お試し用）。
+on:
+  workflow_dispatch:
+    inputs:
+      guid:
+        description: 整形する回の guid（空なら未整形の回を新しい順に）
+        required: false
+        type: string
+      limit:
+        description: guid が空のとき、一度に整形する回数
+        required: false
+        default: "5"
+        type: string
+      commit:
+        description: 結果をコミットしてデプロイする
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Refine
+        run: |
+          if [ -n "$GUID" ]; then
+            npm run refine -- --guid "$GUID"
+          else
+            npm run refine -- --all --limit "$LIMIT"
+          fi
+        env:
+          GUID: ${{ inputs.guid }}
+          LIMIT: ${{ inputs.limit }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      - name: Upload result
+        if: ${{ !inputs.commit }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: refined-transcripts
+          path: data/episodes/*/transcript.json
+      - id: commit
+        name: Commit changes
+        if: ${{ inputs.commit }}
+        run: |
+          if git diff --quiet -- data; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "Refine transcripts with Gemini: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
+          git push
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: refine
+    if: needs.refine.outputs.sha != ''
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.refine.outputs.sha }}
+    secrets: inherit

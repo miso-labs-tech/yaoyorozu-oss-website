@@ -16,7 +16,8 @@
     "check": "astro check && tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "import:podcast-db": "tsx scripts/import-podcast-db.ts",
-    "transcribe": "tsx scripts/transcribe.ts"
+    "transcribe": "tsx scripts/transcribe.ts",
+    "refine": "tsx scripts/refine.ts"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

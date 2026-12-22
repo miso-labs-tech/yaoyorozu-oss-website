@@ -4,5 +4,5 @@
     { "name": "catatsuy", "note": "ホスト。「かたついさん」「片辻さん」などと誤認識されやすい" },
     { "name": "へんてこ", "note": "ホスト（henteko）" }
   ],
-  "terms": ["OSS", "PHP", "GitHub", "nginx", "memcached", "Go", "Rust", "ISUCON"]
+  "terms": ["OSS", "PHP", "GitHub", "Go", "Rust", "nginx", "memcached", "ISUCON", "Cloudflare", "Netflix"]
 }
