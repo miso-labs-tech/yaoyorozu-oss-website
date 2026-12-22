@@ -26,6 +26,24 @@ const SYSTEM = `あなたはポッドキャストの文字起こしを整える�
 - 入力と同じ id のセグメントを、同じ数・同じ順で返す。セグメントをまたいで文を移さない`;
 
 const CHUNK = 80;
+const PARALLEL = 4;
+const RETRIES = 4;
+
+/** 一時的なエラー（レート制限・タイムアウト・形式の崩れ）は待ってやり直す */
+async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < RETRIES; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      const wait = 2 ** attempt * 5000;
+      console.warn(`  retrying in ${wait / 1000}s: ${String(err).slice(0, 200)}`);
+      await new Promise((r) => setTimeout(r, wait));
+    }
+  }
+  throw lastErr;
+}
 
 export async function refineSegments(
   segments: TranscriptSegment[],
@@ -37,35 +55,39 @@ export async function refineSegments(
   let refinedCount = 0;
   let failedChunks = 0;
 
-  for (let i = 0; i < segments.length; i += CHUNK) {
+  const refineChunk = async (i: number) => {
     const chunk = segments.slice(i, i + CHUNK).map((s, j) => ({ id: i + j, text: s.text }));
     try {
-      const res = await ai.models.generateContent({
-        model,
-        contents: [
-          `# 番組の情報\nタイトル: ${ctx.title}\n\n概要欄:\n${ctx.description}\n\n用語集:\n${JSON.stringify(ctx.glossary)}`,
-          `# 整形するセグメント\n${JSON.stringify(chunk)}`,
-        ].join("\n\n"),
-        config: {
-          systemInstruction: SYSTEM,
-          temperature: 0,
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: Type.ARRAY,
-            items: {
-              type: Type.OBJECT,
-              properties: { id: { type: Type.INTEGER }, text: { type: Type.STRING } },
-              required: ["id", "text"],
+      const items = await withRetry(async () => {
+        const res = await ai.models.generateContent({
+          model,
+          contents: [
+            `# 番組の情報\nタイトル: ${ctx.title}\n\n概要欄:\n${ctx.description}\n\n用語集:\n${JSON.stringify(ctx.glossary)}`,
+            `# 整形するセグメント\n${JSON.stringify(chunk)}`,
+          ].join("\n\n"),
+          config: {
+            systemInstruction: SYSTEM,
+            temperature: 0,
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: Type.ARRAY,
+              items: {
+                type: Type.OBJECT,
+                properties: { id: { type: Type.INTEGER }, text: { type: Type.STRING } },
+                required: ["id", "text"],
+              },
             },
           },
-        },
+        });
+        const items = JSON.parse(res.text ?? "[]") as { id: number; text: string }[];
+        const ids = new Set(items.map((it) => it.id));
+        // 数や id が合わないチャンクは、ずれを防ぐため採用しない（やり直す）
+        if (items.length !== chunk.length || chunk.some((c) => !ids.has(c.id))) {
+          throw new Error(`segment count mismatch: sent ${chunk.length}, got ${items.length}`);
+        }
+        return items;
       });
-      const items = JSON.parse(res.text ?? "[]") as { id: number; text: string }[];
       const byId = new Map(items.map((it) => [it.id, it.text]));
-      // 数や id が合わないチャンクは、ずれを防ぐため元のまま残す
-      if (items.length !== chunk.length || chunk.some((c) => !byId.has(c.id))) {
-        throw new Error(`segment count mismatch: sent ${chunk.length}, got ${items.length}`);
-      }
       for (const c of chunk) {
         const text = byId.get(c.id)!.trim();
         // 極端に長さが変わったものは要約・脱落とみなして採用しない
@@ -78,6 +100,13 @@ export async function refineSegments(
       failedChunks++;
       console.warn(`  Gemini refine failed for segments ${i}-${i + chunk.length - 1}: ${err}`);
     }
+  };
+
+  // チャンクを PARALLEL 個ずつ並行して送る
+  const starts: number[] = [];
+  for (let i = 0; i < segments.length; i += CHUNK) starts.push(i);
+  for (let k = 0; k < starts.length; k += PARALLEL) {
+    await Promise.all(starts.slice(k, k + PARALLEL).map(refineChunk));
   }
   return { segments: out, refinedCount, failedChunks };
 }
