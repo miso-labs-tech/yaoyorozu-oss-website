@@ -115,7 +115,7 @@ const fontsHref =
       </header>
     ) : (
       <header class="border-b border-border-subtle bg-surface/80 backdrop-blur">
-        <div class="max-w-4xl mx-auto px-5 h-14 flex items-center justify-between gap-4">
+        <div class="max-w-4xl mx-auto px-4 sm:px-5 h-14 flex items-center justify-between gap-3">
           <a href="/" class="flex items-center gap-2.5 min-w-0 hover:opacity-80 transition-opacity">
             <img src={show.imageUrl} alt="" width="32" height="32" class="w-8 h-8 rounded-md object-cover flex-shrink-0" />
             <span class="font-display font-bold text-text-primary truncate">{site.name}</span>
@@ -128,13 +128,16 @@ const fontsHref =
               <a href={platforms.spotify.url} target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label={platforms.spotify.label} title={platforms.spotify.label}><Icon name="spotify" class="w-4 h-4" /></a>
             )}
             {platforms.rss.enabled && (
-              <a href={platforms.rss.url} target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label={platforms.rss.label} title={platforms.rss.url}><Icon name="rss" class="w-4 h-4" /></a>
+              <a href={platforms.rss.url} target="_blank" rel="noopener noreferrer" class="icon-btn max-sm:hidden" aria-label={platforms.rss.label} title={platforms.rss.url}><Icon name="rss" class="w-4 h-4" /></a>
             )}
             {social.map((s) => (
-              <a href={s.url} target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label={s.label} title={s.label}><Icon name={s.icon as "x"} class="w-4 h-4" /></a>
+              <a href={s.url} target="_blank" rel="noopener noreferrer" class="icon-btn max-sm:hidden" aria-label={s.label} title={s.label}><Icon name={s.icon as "x"} class="w-4 h-4" /></a>
             ))}
             {letter.enabled && (
-              <a href={letter.url} target="_blank" rel="noopener noreferrer" class="icon-btn icon-btn-accent" aria-label={letter.label} title={letter.label}><Icon name="mail" class="w-4 h-4" /></a>
+              <a href={letter.url} target="_blank" rel="noopener noreferrer" class="platform-btn platform-btn-letter ml-1">
+                <Icon name="mail" />
+                <span>{letter.label}</span>
+              </a>
             )}
           </nav>
         </div>

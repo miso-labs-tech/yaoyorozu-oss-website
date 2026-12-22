@@ -91,9 +91,6 @@
     color: var(--color-text-primary);
     border-color: var(--color-border-accent);
   }
-  .icon-btn-accent {
-    color: var(--color-accent);
-  }
 
   .platform-btn {
     display: inline-flex;
