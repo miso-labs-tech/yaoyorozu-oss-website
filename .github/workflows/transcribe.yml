@@ -45,8 +45,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       - name: Summarize
-        # 新しく文字起こしした回の要約とチャプターを作る
-        run: npm run summarize -- --all --limit 1
+        # 新しく文字起こしした回があるときだけ、要約とチャプターを作る
+        run: |
+          for f in $(git status --porcelain -- data | grep transcript.json | awk '{print $2}'); do
+            npm run summarize -- --guid "$(basename "$(dirname "$f")")"
+          done
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
