@@ -30,7 +30,7 @@ const PARALLEL = 4;
 const RETRIES = 4;
 
 /** 一時的なエラー（レート制限・タイムアウト・形式の崩れ）は待ってやり直す */
-async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
+export async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
   let lastErr: unknown;
   for (let attempt = 0; attempt < RETRIES; attempt++) {
     try {

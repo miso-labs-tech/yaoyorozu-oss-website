@@ -1,0 +1,84 @@
+name: Summarize
+
+# 文字起こしから 3 行の要約とチャプターを Gemini で作る（手動実行）。
+# commit を外すと、結果をコミットせずに成果物（artifact）として保存する（お試し用）。
+on:
+  workflow_dispatch:
+    inputs:
+      guid:
+        description: 作る回の guid（カンマ区切りで複数可。空なら summary.json が無い回を新しい順に）
+        required: false
+        type: string
+      limit:
+        description: guid が空のとき、一度に作る回数
+        required: false
+        default: "40"
+        type: string
+      commit:
+        description: 結果をコミットしてデプロイする
+        required: false
+        default: false
+        type: boolean
+
+# コミットするときは data/ にコミットする他のワークフローと同時に動かさない
+concurrency:
+  group: ${{ inputs.commit && 'data' || format('preview-{0}', github.run_id) }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Summarize
+        run: |
+          if [ -n "$GUID" ]; then
+            npm run summarize -- --guid "$GUID"
+          else
+            npm run summarize -- --all --limit "$LIMIT"
+          fi
+        env:
+          GUID: ${{ inputs.guid }}
+          LIMIT: ${{ inputs.limit }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      - name: Upload result
+        if: ${{ !cancelled() && !inputs.commit }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: summaries
+          path: data/episodes/*/summary.json
+      - id: commit
+        name: Commit changes
+        if: ${{ !cancelled() && inputs.commit }}
+        run: |
+          if git diff --quiet -- data && [ -z "$(git ls-files --others --exclude-standard -- data)" ]; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "Add summaries: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
+          git push
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: summarize
+    if: ${{ !cancelled() && needs.summarize.outputs.sha != '' }}
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.summarize.outputs.sha }}
+    secrets: inherit

@@ -1,6 +1,6 @@
 name: Transcribe
 
-# 文字起こしが無い回（新しい回）を Deepgram で文字起こしし、Gemini で整形してコミットする。
+# 文字起こしが無い回（新しい回）を Deepgram で文字起こしし、Gemini で整形・要約してコミットする。
 on:
   schedule:
     - cron: "15 * * * *"
@@ -42,6 +42,12 @@ jobs:
         env:
           GUID: ${{ inputs.guid }}
           DEEPGRAM_API_KEY: ${{ secrets.DEEPGRAM_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      - name: Summarize
+        # 新しく文字起こしした回の要約とチャプターを作る
+        run: npm run summarize -- --all --limit 1
+        env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       - id: commit
