@@ -16,19 +16,18 @@ const engine = transcript.refinedBy
 const rest = transcript.segments.length - PREVIEW;
 ---
 <div id="transcript" class="flex flex-col gap-4" data-preview={PREVIEW}>
-  <div class="flex flex-col sm:flex-row sm:items-center gap-2">
-    <label class="relative flex-1">
-      <span class="sr-only">この回の文字起こしを検索</span>
-      <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.45 4.39l3.08 3.08a.75.75 0 1 1-1.06 1.06l-3.08-3.08A7 7 0 0 1 2 9Z" clip-rule="evenodd" /></svg>
-      <input
-        id="transcript-search"
-        type="search"
-        placeholder="この回の中を検索"
-        class="w-full rounded-lg border border-border-subtle bg-surface-raised pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-accent"
-      />
-    </label>
-    <p id="transcript-count" class="text-xs text-text-tertiary font-mono sm:w-32 sm:text-right" aria-live="polite"></p>
-  </div>
+  <label class="relative block">
+    <span class="sr-only">この回の文字起こしを検索</span>
+    <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.45 4.39l3.08 3.08a.75.75 0 1 1-1.06 1.06l-3.08-3.08A7 7 0 0 1 2 9Z" clip-rule="evenodd" /></svg>
+    <input
+      id="transcript-search"
+      type="search"
+      placeholder="この回の中を検索"
+      autocomplete="off"
+      class="w-full rounded-lg border border-border-subtle bg-surface-raised pl-9 pr-20 py-2 text-sm focus:outline-none focus:border-accent"
+    />
+    <span id="transcript-count" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-text-tertiary font-mono pointer-events-none" aria-live="polite"></span>
+  </label>
 
   <div id="transcript-body" class="relative flex flex-col gap-1 text-sm sm:text-base leading-relaxed text-text-secondary">
     {transcript.segments.map((s, i) => (
@@ -36,6 +35,7 @@ const rest = transcript.segments.length - PREVIEW;
         <a href={`?t=${Math.floor(s.start)}`} class="ts font-mono text-xs text-accent hover:underline mr-2 tabular-nums" data-t={s.start}>{formatTimecode(s.start)}</a><span class="seg-text">{s.text}</span>
       </p>
     ))}
+    <p id="transcript-empty" class="px-1.5 py-2 text-sm text-text-tertiary">見つかりませんでした</p>
   </div>
 
   {rest > 0 && (
@@ -62,6 +62,25 @@ const rest = transcript.segments.length - PREVIEW;
     background: linear-gradient(transparent, var(--color-surface-raised));
     pointer-events: none;
   }
+  /* 検索中は高さを決めた枠の中でスクロールさせ、ページの長さを変えない */
+  #transcript.is-searching #transcript-body {
+    height: min(60vh, 32rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #transcript.is-searching .is-rest {
+    display: block;
+  }
+  #transcript.is-searching #transcript-body::after,
+  #transcript.is-searching #transcript-more {
+    display: none;
+  }
+  #transcript-empty {
+    display: none;
+  }
+  #transcript.is-searching.no-hits #transcript-empty {
+    display: block;
+  }
   .transcript-seg {
     padding: 0.125rem 0.375rem;
     border-radius: 0.375rem;
@@ -75,7 +94,7 @@ const rest = transcript.segments.length - PREVIEW;
   .transcript-seg.is-hidden {
     display: none !important;
   }
-  .transcript-seg mark {
+  .transcript-seg :global(mark) {
     background: rgba(var(--accent-rgb), 0.18);
     color: inherit;
     border-radius: 0.125rem;
@@ -101,9 +120,10 @@ const rest = transcript.segments.length - PREVIEW;
   // 文字起こしの中を検索して、含む段落だけを表示する
   const norm = (s: string) => s.normalize("NFKC").toLowerCase();
   const escape = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-  search.addEventListener("input", () => {
+  const body = document.getElementById("transcript-body")!;
+  function runSearch() {
     const q = norm(search.value.trim());
-    if (q) expand();
+    root.classList.toggle("is-searching", !!q);
     let hits = 0;
     segs.forEach((el, i) => {
       const text = originals[i];
@@ -117,11 +137,25 @@ const rest = transcript.segments.length - PREVIEW;
           norm(text).length === text.length
             ? escape(text.slice(0, idx)) + "<mark>" + escape(text.slice(idx, idx + q.length)) + "</mark>" + escape(text.slice(idx + q.length))
             : escape(text);
-      } else {
+      } else if (texts[i].firstElementChild) {
         texts[i].textContent = text;
       }
     });
+    root.classList.toggle("no-hits", !!q && hits === 0);
     count.textContent = q ? `${hits} 件` : "";
+    body.scrollTop = 0;
+  }
+
+  // 日本語入力の変換中は絞り込まない。続けて打っている間は、手が止まってから 1 回だけ
+  let timer: number | undefined;
+  search.addEventListener("input", (e) => {
+    if ((e as InputEvent).isComposing) return;
+    clearTimeout(timer);
+    timer = window.setTimeout(runSearch, 150);
+  });
+  search.addEventListener("compositionend", () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(runSearch, 0);
   });
 
   // ?t= で開かれたら、その段落まで展開してスクロールする
