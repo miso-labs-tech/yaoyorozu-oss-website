@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "yaoyorozu-oss-website",
   "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "yaoyorozu-oss.henteko07.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     // episode/{guid}.html を /episode/{guid} で配信する
