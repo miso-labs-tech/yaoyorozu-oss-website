@@ -1,0 +1,6 @@
+# 静的アセットの text/plain・text/markdown には charset が付かないので、ブラウザで文字化けしないように UTF-8 を明示する
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/episode/*.md
+  Content-Type: text/markdown; charset=utf-8
